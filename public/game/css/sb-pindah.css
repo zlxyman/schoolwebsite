@@ -1,0 +1,24 @@
+/* Sedaya Games — layar muat & transisi */
+.sbl{--sbl-c:#38e8ff;position:fixed;inset:0;z-index:9000;display:none;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 55%,#13205a 0%,#070d2c 55%,#03061a 100%);font-family:Poppins,system-ui,sans-serif;color:#eaf2ff}
+.sbl.on{display:flex}
+.sbl-warp{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen}
+.sbl-panel{position:relative;display:flex;flex-direction:column;align-items:center;width:min(360px,82vw);transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .35s}
+.sbl-ikon{width:clamp(120px,30vw,170px);height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 18px 26px rgba(0,0,0,.45));animation:sblFloat 2.4s ease-in-out infinite}
+.sbl-ikon:not([src]),.sbl-ikon[src=""]{visibility:hidden}
+.sbl-judul{margin:10px 0 18px;font-family:'Lilita One',Poppins,sans-serif;font-size:clamp(30px,7vw,42px);letter-spacing:.02em;color:#fff;text-shadow:0 4px 0 #26357a,0 14px 30px rgba(0,0,0,.5)}
+.sbl-bar{position:relative;width:100%;height:18px;border-radius:999px;background:rgba(255,255,255,.1);box-shadow:0 0 0 2px rgba(255,255,255,.18) inset,0 8px 24px rgba(0,0,0,.35);overflow:hidden}
+.sbl-bar i{position:absolute;inset:3px;border-radius:999px;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#ffcb2e,#ff8a1f 45%,#ff5fa2 75%,var(--sbl-c));box-shadow:0 0 18px rgba(255,180,60,.6)}
+.sbl-bar i::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);background-size:200% 100%;animation:sblShine 1.2s linear infinite}
+.sbl-info{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:10px;font-size:13px;font-weight:600;color:#bcd2ff}
+.sbl-pct{font-family:Orbitron,Poppins,sans-serif;font-weight:900;color:#ffcb2e;letter-spacing:.06em}
+.sbl.siap .sbl-panel{transform:scale(1.08)}
+.sbl.siap .sbl-bar i{box-shadow:0 0 30px rgba(255,220,120,1)}
+.sbl.pergi{animation:sblOut .85s cubic-bezier(.6,0,.4,1) forwards;pointer-events:none}
+.sbl.pergi .sbl-panel{transform:scale(.6) translateY(-20px);opacity:0}
+.sbl.masuk{animation:sblIn .6s cubic-bezier(.65,0,.35,1) both}
+@keyframes sblIn{from{clip-path:circle(0 at var(--cx,50%) var(--cy,50%))}to{clip-path:circle(150% at var(--cx,50%) var(--cy,50%))}}
+@keyframes sblOut{0%{opacity:1;transform:scale(1);filter:blur(0)}100%{opacity:0;transform:scale(1.25);filter:blur(6px)}}
+@keyframes sblFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+@keyframes sblShine{from{background-position:200% 0}to{background-position:-200% 0}}
+@media (min-width:1600px) and (min-height:860px){.sbl-panel{zoom:1.35}}
+@media (prefers-reduced-motion:reduce){.sbl *{animation:none!important}}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Sedaya Games · Portal Game Edukasi</title>
+<meta name="theme-color" content="#050a22">
+<script>
+// tentukan sejak awal: datang dari game (layar transisi) atau masuk pertama (intro menembus awan)
+document.documentElement.className = /kembali/.test(location.hash) ? 'kembali' : 'intro';
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Orbitron:wght@700;900&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/sb-pindah.css">
+<link rel="stylesheet" href="css/games.css">
+</head>
+<body>
+<!-- Layar transisi (dipakai saat kembali dari game dan saat membuka game) -->
+<div id="sbLoad" class="sbl"><canvas class="sbl-warp"></canvas><div class="sbl-panel"><img class="sbl-ikon" src="assets/img/ikon-portal.webp" alt=""><div class="sbl-judul">Sedaya Games</div><div class="sbl-bar"><i></i></div><div class="sbl-info"><span class="sbl-tip">Kembali ke portal…</span><b class="sbl-pct">0%</b></div></div></div>
+<script src="js/sb-pindah.js"></script>
+
+<!-- Langit & antariksa (intro + latar portal) -->
+<canvas id="langit" aria-hidden="true"></canvas>
+
+<!-- Intro: terbang menembus awan ke antariksa -->
+<div id="intro" aria-hidden="true">
+  <div class="logo-intro" id="logoIntro">Sedaya<span>Games</span></div>
+  <div class="muat" id="muat"><span id="muatTeks">Menyiapkan petualangan…</span><div class="muat-bar"><i id="muatBar"></i></div></div>
+  <button class="lewati" id="lewati" type="button">Lewati <i class="fa-solid fa-forward"></i></button>
+</div>
+
+<div class="hal" id="hal">
+  <header class="atas">
+    <a class="keluar" id="keluar" href="../index.html" aria-label="Keluar dari portal game"><span class="kl-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21V3.9c0-.5.4-.9.9-.9h4.2c.5 0 .9.4.9.9V21"/><path d="M2.5 21h19"/><g transform="translate(-1.4 0)"><circle cx="9.9" cy="4.3" r="1.85" fill="currentColor" stroke="none"/><path d="M9.2 7.6 7.8 12.7" stroke-width="2.4"/><path d="M9 8.3l2.4 1.5 2-1.1"/><path d="M9 8.3 6.6 9.4 5 8.5"/><path d="M7.8 12.7l2.4 2.4-.2 4.4"/><path d="M7.8 12.7l-1.7 3.5-2.6.9"/></g></svg></span><span class="kl-teks">Keluar</span></a>
+    <div class="merek" id="merek">Sedaya<span>Games</span></div>
+    <button class="ik" id="sbMusik" type="button" aria-label="Musik"><i class="fa-solid fa-volume-high"></i></button>
+  </header>
+
+  <main class="isi">
+    <section class="judul">
+      <h1>Pilih Petualanganmu</h1>
+    </section>
+
+    <section class="kartu-wrap">
+      <a class="kartu k-hanzi" href="hanzi-minigame.html" data-nama="Hanzi Master" data-ikon="assets/img/ikon-hanzi.webp" data-tip="Menyiapkan kuas dan kertas…" data-warna="#d16bff">
+        <div class="k-atas"><img src="assets/img/ikon-hanzi.webp" alt="" class="k-ikon" width="260" height="260"></div>
+        <div class="k-badan">
+          <span class="k-tag"><i class="fa-solid fa-pen-nib"></i> Mandarin</span>
+          <h2>Hanzi Master</h2>
+          <p>Tulis huruf Mandarin dan dapatkan bintang!</p>
+          <span class="k-main">MAIN <i class="fa-solid fa-play"></i></span>
+        </div>
+      </a>
+      <a class="kartu k-astro" href="steam-minigame.html" data-nama="Astro Logic" data-ikon="assets/img/ikon-astro.webp" data-tip="Menyiapkan roket…" data-warna="#38e8ff">
+        <div class="k-atas"><img src="assets/img/ikon-astro.webp" alt="" class="k-ikon" width="260" height="260"></div>
+        <div class="k-badan">
+          <span class="k-tag"><i class="fa-solid fa-flask"></i> STEAM · Logika</span>
+          <h2>Astro Logic</h2>
+          <p>Bawa astronot mengambil bintang!</p>
+          <span class="k-main">MAIN <i class="fa-solid fa-play"></i></span>
+        </div>
+      </a>
+      <a class="kartu k-roket" href="roket-minigame.html" data-nama="Rocket Fuel" data-ikon="assets/img/ikon-roket.webp" data-tip="Mengisi bahan bakar…" data-warna="#ff8a3c">
+        <div class="k-atas"><img src="assets/img/ikon-roket.webp" alt="" class="k-ikon" width="260" height="260"></div>
+        <div class="k-badan">
+          <span class="k-tag"><i class="fa-solid fa-rocket"></i> STEAM · Berhitung</span>
+          <h2>Rocket Fuel</h2>
+          <p>Isi bahan bakarnya pas supaya roketnya terbang!</p>
+          <span class="k-main">MAIN <i class="fa-solid fa-play"></i></span>
+        </div>
+      </a>
+      <a class="kartu k-vocab" href="vocab-minigame.html" data-nama="Vocab Master" data-ikon="assets/img/ikon-vocab.webp" data-tip="Menyiapkan pulau…" data-warna="#3ef0b0">
+        <div class="k-atas"><img src="assets/img/ikon-vocab.webp" alt="" class="k-ikon" width="260" height="260"></div>
+        <div class="k-badan">
+          <span class="k-tag"><i class="fa-solid fa-language"></i> Kosakata</span>
+          <h2>Vocab Master</h2>
+          <p>Dengar dan tebak benda dalam bahasa Mandarin!</p>
+          <span class="k-main">MAIN <i class="fa-solid fa-play"></i></span>
+        </div>
+      </a>
+    </section>
+  </main>
+</div>
+
+<!-- Tanya sebelum keluar -->
+<div class="tanya" id="tanya" role="dialog" aria-modal="true" aria-labelledby="tanyaJudul" hidden>
+  <div class="tanya-kotak">
+    <div class="tanya-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21V3.9c0-.5.4-.9.9-.9h4.2c.5 0 .9.4.9.9V21"/><path d="M2.5 21h19"/><g transform="translate(-1.4 0)"><circle cx="9.9" cy="4.3" r="1.85" fill="currentColor" stroke="none"/><path d="M9.2 7.6 7.8 12.7" stroke-width="2.4"/><path d="M9 8.3l2.4 1.5 2-1.1"/><path d="M9 8.3 6.6 9.4 5 8.5"/><path d="M7.8 12.7l2.4 2.4-.2 4.4"/><path d="M7.8 12.7l-1.7 3.5-2.6.9"/></g></svg></div>
+    <h2 id="tanyaJudul">Yakin ingin keluar?</h2>
+    <p>Kamu akan kembali ke website Sedaya Bintang.</p>
+    <div class="tanya-tombol"><button type="button" class="t-batal" id="tBatal">Batal</button><button type="button" class="t-ya" id="tYa">Ya, keluar</button></div>
+  </div>
+</div>
+<!-- Lapisan awan terakhir sebelum sampai di website -->
+<div class="kabut" id="kabut" aria-hidden="true"></div>
+
+<script src="js/portal.js"></script>
+</body>
+</html>

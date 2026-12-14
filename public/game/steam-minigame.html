@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Astro Logic · Game STEAM Sedaya Bintang</title>
+<meta name="theme-color" content="#060c22">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Orbitron:wght@700;900&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/sb-pindah.css">
+<link rel="stylesheet" href="css/steam-minigame.css">
+<script>
+// Tampilkan pesan di layar kalau game gagal dimuat (supaya penyebabnya kelihatan)
+window.sbErr = function (msg) {
+  var d = document.getElementById('sb-err');
+  if (!d) { d = document.createElement('div'); d.id = 'sb-err'; d.style.cssText = 'position:fixed;left:12px;right:12px;top:12px;z-index:9999;background:#7f1d1d;color:#fff;font:13px/1.45 sans-serif;padding:10px 14px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.4)'; (document.body || document.documentElement).appendChild(d); }
+  d.textContent = 'Game gagal dimuat: ' + msg;
+};
+window.addEventListener('error', function (e) {
+  if (e.target && e.target !== window && e.target.src) { window.sbErr('file ' + e.target.src.split('/').pop() + ' tidak termuat'); return; }
+  if (e.message) window.sbErr(e.message + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : ''));
+}, true);
+window.addEventListener('unhandledrejection', function (e) { window.sbErr(String((e.reason && e.reason.message) || e.reason)); });
+</script>
+</head>
+<body>
+<!-- Layar muat (tampil sejak awal, progres nyata) -->
+<div id="sbLoad" class="sbl on"><canvas class="sbl-warp"></canvas><div class="sbl-panel"><img class="sbl-ikon" src="assets/img/ikon-astro.webp" alt=""><div class="sbl-judul">Astro Logic</div><div class="sbl-bar"><i></i></div><div class="sbl-info"><span class="sbl-tip">Menyiapkan roket…</span><b class="sbl-pct">0%</b></div></div></div>
+<script src="js/sb-pindah.js"></script>
+<div id="scene"></div>
+<div id="vig"></div>
+<div id="flash"></div>
+<canvas id="fx"></canvas>
+
+<!-- HUD atas saat bermain -->
+<header class="hud off" id="hud">
+  <a class="ic tutup" href="games.html" aria-label="Tutup game, kembali ke Portal Game"><i class="fa-solid fa-xmark"></i></a>
+  <button class="ic" id="bHome" aria-label="Menu utama"><i class="fa-solid fa-house"></i></button>
+  <div class="pill"><small id="hTier">MUDAH</small><span id="hLv">1/5</span></div>
+  <div class="sp"></div>
+  <div class="pill" aria-label="Bintang terkumpul"><svg width="20" height="20" viewBox="-60 -60 120 120" aria-hidden="true"><path class="sbstar" fill="#ffcb2e" stroke="#c77700" stroke-width="8"/></svg><span class="st" id="hStar">0</span></div>
+  <button class="ic js-mute" aria-label="Suara"><i class="fa-solid fa-volume-high"></i></button>
+</header>
+
+<!-- Panel rencana langkah -->
+<div class="plan off" id="plan">
+  <div class="slots" id="slots"></div>
+  <div class="tip" id="tip"></div>
+</div>
+
+<!-- Kontrol bawah -->
+<div class="pad off" id="pad">
+  <div class="dp">
+    <button class="k u" data-dir="up" aria-label="Atas"><i class="fa-solid fa-arrow-up"></i></button>
+    <button class="k l" data-dir="left" aria-label="Kiri"><i class="fa-solid fa-arrow-left"></i></button>
+    <button class="k d" data-dir="down" aria-label="Bawah"><i class="fa-solid fa-arrow-down"></i></button>
+    <button class="k r" data-dir="right" aria-label="Kanan"><i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+  <div class="act">
+    <div class="row">
+      <button class="undo" id="bUndo" aria-label="Hapus langkah terakhir"><i class="fa-solid fa-rotate-left"></i></button>
+      <button class="go" id="bGo" disabled>JALAN!</button>
+    </div>
+    <div class="lv" id="padLv">MISI 1 / 5</div>
+  </div>
+</div>
+
+<!-- Layar judul -->
+<section class="scr on" id="sTitle">
+  <div class="corner"><a class="ic tutup" href="games.html" aria-label="Tutup game, kembali ke Portal Game"><i class="fa-solid fa-xmark"></i></a><button class="ic js-mute" aria-label="Suara"><i class="fa-solid fa-volume-high"></i></button></div>
+  <div class="ttl" id="ttl">
+    <h1 class="logo">ASTRO <span>LOGIC</span></h1>
+    <p class="tag">Bawa astronot mengambil bintang!</p>
+    <button class="btn tap" id="bPlay"><i class="fa-solid fa-play"></i> MAIN</button>
+  </div>
+</section>
+
+<!-- Layar pilih tingkat -->
+<section class="scr" id="sSel">
+  <div class="corner"><button class="ic" id="bSelBack" aria-label="Kembali"><i class="fa-solid fa-arrow-left"></i></button><button class="ic js-mute" aria-label="Suara"><i class="fa-solid fa-volume-high"></i></button></div>
+  <div class="selwrap">
+  <h2 class="h1">Pilih Tingkat</h2>
+  <p class="sub">Setiap tingkat berisi 5 misi</p>
+  <div class="cards">
+    <button class="card m" data-tier="mudah"><span class="gr" data-n="3"></span><span><b>Mudah</b><small>Papan 3×3 · ada jejak bantuan</small></span></button>
+    <button class="card s" data-tier="sedang"><span class="gr" data-n="4"></span><span><b>Sedang</b><small>Papan 4×4 · rute lebih panjang</small></span></button>
+    <button class="card h" data-tier="sulit"><span class="gr" data-n="5"></span><span><b>Sulit</b><small>Papan 5×5 · tanpa jejak bantuan</small></span></button>
+  </div>
+  </div>
+</section>
+
+<!-- Banner & hitung mundur -->
+<div class="banner" id="banner"><span class="b1" id="bn1"></span><span class="b2" id="bn2"></span></div>
+<div class="count" id="count"></div>
+
+<!-- Pop up menang -->
+<div class="pop" id="pWin">
+  <div class="box">
+    <div class="rib" id="wRib">HEBAT!</div>
+    <div class="stars" id="wStars"></div>
+    <p class="msg" id="wMsg"></p>
+    <div class="score"><small>SKOR MISI</small><span id="wScore">0</span></div>
+    <div class="row"><button class="btn" id="bNext">LANJUT</button></div>
+    <p class="auto" id="wAuto"></p>
+  </div>
+</div>
+
+<!-- Pop up gagal -->
+<div class="pop lose" id="pLose">
+  <div class="box">
+    <div class="rib">UPS!</div>
+    <svg class="ups" viewBox="0 0 140 120" aria-hidden="true">
+      <ellipse cx="70" cy="104" rx="46" ry="7" fill="#000" opacity=".25"/>
+      <g class="half l"><path d="M22 34 Q22 24 32 24 L66 24 L60 46 L70 62 L58 92 L32 92 Q22 92 22 82Z" fill="#ff9a3c"/><path d="M30 32 L64 32 L58 46 L66 62 L56 84 L30 84Z" fill="#3a2438"/><path d="M36 40 L52 56 M52 40 L44 48 M40 72 L48 64" stroke="#ffb020" stroke-width="7" stroke-linecap="round"/></g>
+      <g class="half r"><path d="M74 24 L108 24 Q118 24 118 34 L118 82 Q118 92 108 92 L64 92 L76 62 L66 46Z" fill="#ff9a3c"/><path d="M78 32 L110 32 L110 84 L72 84 L82 62 L72 46Z" fill="#3a2438"/><path d="M88 40 L104 56 M104 40 L96 48 M88 72 L104 72" stroke="#ffb020" stroke-width="7" stroke-linecap="round"/></g>
+      <circle cx="58" cy="104" r="3" fill="#ffc45c"/><circle cx="80" cy="108" r="2.4" fill="#ff9a3c"/><circle cx="68" cy="112" r="2" fill="#ffc45c"/>
+    </svg>
+    <p class="msg" id="lMsg"></p>
+    <p class="auto" id="lHint"></p>
+    <div class="row"><button class="btn cy" id="bRetry"><i class="fa-solid fa-rotate-right"></i> COBA LAGI</button><button class="btn gh" id="bLoseMenu">Ganti Tingkat</button></div>
+  </div>
+</div>
+
+<!-- Pop up akhir sesi -->
+<div class="pop" id="pEnd">
+  <div class="box">
+    <div class="rib">MISI SELESAI!</div>
+    <svg class="badge" id="badge" viewBox="0 0 120 132" aria-hidden="true"></svg>
+    <div class="rank" id="eRank"></div>
+    <div class="hasil"><div class="hs"><small>BINTANG</small><span><svg width="26" height="26" viewBox="-60 -60 120 120" aria-hidden="true"><path class="sbstar" fill="#ffcb2e" stroke="#c77700" stroke-width="8"/></svg><b id="eStarN">0</b></span></div><div class="hs"><small>SKOR</small><span><b id="eScore">0</b></span></div></div>
+    <div class="row">
+      <div class="duo"><button class="btn" id="bAgain"><i class="fa-solid fa-rotate-right"></i> MAIN LAGI</button><button class="btn hj" id="bEndMenu"><i class="fa-solid fa-layer-group"></i> GANTI TINGKAT</button></div>
+      <button class="btn gh" id="bEndHome"><i class="fa-solid fa-house"></i> Menu Utama</button>
+    </div>
+    <p class="auto bar" id="eAuto"></p>
+  </div>
+</div>
+
+<script>
+SBL.load([
+  { src: 'js/models-data.js', size: 1152443, check: function () { return !!window.SB_GLB; } },
+  { src: 'js/sfx-data.js', size: 329877, check: function () { return !!window.SB_SFX; } },
+  { src: 'js/steam-minigame.bundle.js', size: 653878, check: function () { return !!window.AL; } }
+], 0.86);
+</script>
+</body>
+</html>

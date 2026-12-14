@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Hanzi Master · Game Mandarin Sedaya Bintang</title>
+<meta name="theme-color" content="#1a0c44">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Orbitron:wght@700;900&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/sb-pindah.css">
+<link rel="stylesheet" href="css/steam-minigame.css">
+<link rel="stylesheet" href="css/hanzi-minigame.css">
+<script>
+window.sbErr = function (msg) {
+  var d = document.getElementById('sb-err');
+  if (!d) { d = document.createElement('div'); d.id = 'sb-err'; d.style.cssText = 'position:fixed;left:12px;right:12px;top:12px;z-index:9999;background:#7f1d1d;color:#fff;font:13px/1.45 sans-serif;padding:10px 14px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.4)'; (document.body || document.documentElement).appendChild(d); }
+  d.textContent = 'Game gagal dimuat: ' + msg;
+};
+window.addEventListener('error', function (e) {
+  if (e.target && e.target !== window && e.target.src) { window.sbErr('file ' + e.target.src.split('/').pop() + ' tidak termuat'); return; }
+  if (e.message) window.sbErr(e.message + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : ''));
+}, true);
+window.addEventListener('unhandledrejection', function (e) { window.sbErr(String((e.reason && e.reason.message) || e.reason)); });
+</script>
+</head>
+<body class="hzm">
+<div id="sbLoad" class="sbl on"><canvas class="sbl-warp"></canvas><div class="sbl-panel"><img class="sbl-ikon" src="assets/img/ikon-hanzi.webp" alt=""><div class="sbl-judul">Hanzi Master</div><div class="sbl-bar"><i></i></div><div class="sbl-info"><span class="sbl-tip">Menyiapkan kuas…</span><b class="sbl-pct">0%</b></div></div></div>
+<script src="js/sb-pindah.js"></script>
+
+<canvas id="bg" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header class="hud off" id="hud">
+  <a class="ic tutup" href="games.html" aria-label="Tutup game, kembali ke Portal Game"><i class="fa-solid fa-xmark"></i></a>
+  <button class="ic" id="bHome" aria-label="Menu utama"><i class="fa-solid fa-house"></i></button>
+  <div class="pill"><small id="hTier">MUDAH</small><span id="hLv">1/5</span></div>
+  <div class="sp"></div>
+  <div class="pill" aria-label="Bintang terkumpul"><svg width="20" height="20" viewBox="-60 -60 120 120" aria-hidden="true"><path class="sbstar" fill="#ffcb2e" stroke="#c77700" stroke-width="8"/></svg><span class="st" id="hStar">0</span></div>
+  <button class="ic js-mute" aria-label="Suara"><i class="fa-solid fa-volume-high"></i></button>
+</header>
+
+<!-- Area menulis -->
+<main class="main off" id="play">
+  <section class="info" id="info">
+    <div class="pic" id="pic"></div>
+    <div class="meta">
+      <div class="hz" id="hzChar"></div>
+      <div class="kata">
+        <button class="py" id="bSpeak" type="button" aria-label="Dengar cara baca"><i class="fa-solid fa-volume-high"></i><span id="py"></span></button>
+        <div class="arti"><span class="en" id="en"></span><span class="id" id="idn"></span></div>
+      </div>
+    </div>
+  </section>
+  <section class="papan">
+    <div class="pad2" id="pad2">
+      <svg class="grid" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0V100M0 50H100M0 0L100 100M100 0L0 100" /></svg>
+      <div id="writer"></div>
+      <div class="fxl" id="fxl"></div>
+    </div>
+    <div class="dots" id="dots"></div>
+    <div class="lives" id="lives" aria-label="Kesempatan"></div>
+    <div class="tip2" id="tip2"></div>
+    <div class="tools">
+      <button class="tl demo-b" id="bDemo" type="button" aria-label="Lihat contoh, memakai 1 nyawa"><i class="fa-solid fa-heart"></i> Contoh</button>
+      <button class="tl" id="bRedo" type="button"><i class="fa-solid fa-rotate-left"></i> Ulangi</button>
+    </div>
+  </section>
+</main>
+
+<!-- Layar judul -->
+<section class="scr on" id="sTitle">
+  <div class="corner"><a class="ic tutup" href="games.html" aria-label="Tutup game, kembali ke Portal Game"><i class="fa-solid fa-xmark"></i></a><button class="ic js-mute" aria-label="Suara"><i class="fa-solid fa-volume-high"></i></button></div>
+  <div class="ttl" id="ttl">
+    <h1 class="logo">HANZI <span>MASTER</span></h1>
+    <p class="tag">Tulis huruf Mandarin dengan benar!</p>
+    <button class="btn tap" id="bPlay"><i class="fa-solid fa-play"></i> MAIN</button>
+  </div>
+  <div class="demo" id="demoCard">
+    <div class="demo-pic" id="demoPic"></div>
+    <div class="demo-pad"><svg class="grid" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0V100M0 50H100M0 0L100 100M100 0L0 100" /></svg><div id="demoWriter"></div></div>
+    <div class="demo-txt"><b id="demoPy"></b><span id="demoArti"></span></div>
+  </div>
+  <p class="kredit-j">Suara: Shtooka / Audio-cmn (CC BY-SA)</p>
+</section>
+
+<!-- Layar pilih tingkat -->
+<section class="scr" id="sSel">
+  <div class="corner"><button class="ic" id="bSelBack" aria-label="Kembali"><i class="fa-solid fa-arrow-left"></i></button><button class="ic js-mute" aria-label="Suara"><i class="fa-solid fa-volume-high"></i></button></div>
+  <div class="selwrap">
+    <h2 class="h1">Pilih Tingkat</h2>
+    <p class="sub">Setiap tingkat berisi 5 huruf Mandarin</p>
+    <div class="cards">
+      <button class="card m" data-tier="mudah"><span class="gr"></span><span><b>Mudah</b><small>2–4 goresan</small></span><span class="nyawa" aria-label="6 nyawa">×6<i class="fa-solid fa-heart"></i></span></button>
+      <button class="card s" data-tier="sedang"><span class="gr"></span><span><b>Sedang</b><small>5–7 goresan</small></span><span class="nyawa" aria-label="3 nyawa">×3<i class="fa-solid fa-heart"></i></span></button>
+      <button class="card h" data-tier="sulit"><span class="gr"></span><span><b>Sulit</b><small>8+ goresan</small></span><span class="nyawa" aria-label="2 nyawa">×2<i class="fa-solid fa-heart"></i></span></button>
+    </div>
+  </div>
+</section>
+
+<div class="banner" id="banner"><span class="b1" id="bn1"></span><span class="b2" id="bn2"></span></div>
+
+<!-- Pop up berhasil -->
+<div class="pop" id="pWin">
+  <div class="box">
+    <div class="rib" id="wRib">HEBAT!</div>
+    <div class="w-char" id="wChar"></div>
+    <div class="stars" id="wStars"></div>
+    <p class="msg" id="wMsg"></p>
+    <div class="score"><small>SKOR</small><span id="wScore">0</span></div>
+    <div class="row"><button class="btn" id="bNext">LANJUT</button></div>
+    <p class="auto" id="wAuto"></p>
+  </div>
+</div>
+
+<!-- Pop up gagal -->
+<div class="pop lose" id="pLose">
+  <div class="box">
+    <div class="rib">UPS!</div>
+    <p class="msg" id="lMsg" style="margin-top:22px"></p>
+    <div class="row"><button class="btn cy" id="bRetry"><i class="fa-solid fa-rotate-right"></i> COBA LAGI</button><button class="btn gh" id="bLoseMenu">Ganti Tingkat</button></div>
+  </div>
+</div>
+
+<!-- Pop up akhir sesi -->
+<div class="pop" id="pEnd">
+  <div class="box">
+    <div class="rib">MISI SELESAI!</div>
+    <div class="e-chars" id="eChars"></div>
+    <div class="rank" id="eRank"></div>
+    <div class="hasil"><div class="hs"><small>BINTANG</small><span><svg width="26" height="26" viewBox="-60 -60 120 120" aria-hidden="true"><path class="sbstar" fill="#ffcb2e" stroke="#c77700" stroke-width="8"/></svg><b id="eStarN">0</b></span></div><div class="hs"><small>SKOR</small><span><b id="eScore">0</b></span></div></div>
+    <div class="row">
+      <div class="duo"><button class="btn" id="bAgain">MAIN LAGI</button><button class="btn hj" id="bEndMenu">GANTI TINGKAT</button></div>
+      <button class="btn gh" id="bEndHome"><i class="fa-solid fa-house"></i> Menu Utama</button>
+    </div>
+    <p class="auto bar" id="eAuto"></p>
+  </div>
+</div>
+
+<script>
+SBL.load([
+  { src: 'https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js', size: 60000, tag: true },
+  { src: 'js/hanzi-data.js', size: 47446, check: function () { return !!window.SB_HANZI; } },
+  { src: 'js/sfx-data.js', size: 329877, check: function () { return !!window.SB_SFX; } },
+  { src: 'js/hanzi-minigame.bundle.js', size: 29625, check: function () { return !!window.HZM; } }
+], 0.9);
+</script>
+</body>
+</html>

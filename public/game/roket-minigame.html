@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Rocket Fuel · Game STEAM Sedaya Bintang</title>
+<meta name="theme-color" content="#060c22">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Orbitron:wght@700;900&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/sb-pindah.css">
+<link rel="stylesheet" href="css/steam-minigame.css">
+<link rel="stylesheet" href="css/roket-minigame.css">
+<script>
+// Tampilkan pesan di layar kalau game gagal dimuat (supaya penyebabnya kelihatan)
+window.sbErr = function (msg) {
+  var d = document.getElementById('sb-err');
+  if (!d) { d = document.createElement('div'); d.id = 'sb-err'; d.style.cssText = 'position:fixed;left:12px;right:12px;top:12px;z-index:9999;background:#7f1d1d;color:#fff;font:13px/1.45 sans-serif;padding:10px 14px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.4)'; (document.body || document.documentElement).appendChild(d); }
+  d.textContent = 'Game gagal dimuat: ' + msg;
+};
+window.addEventListener('error', function (e) {
+  if (e.target && e.target !== window && e.target.src) { window.sbErr('file ' + e.target.src.split('/').pop() + ' tidak termuat'); return; }
+  if (e.message) window.sbErr(e.message + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : ''));
+}, true);
+window.addEventListener('unhandledrejection', function (e) { window.sbErr(String((e.reason && e.reason.message) || e.reason)); });
+</script>
+</head>
+<body class="rb">
+<!-- Layar muat (tampil sejak awal, progres nyata) -->
+<div id="sbLoad" class="sbl on"><canvas class="sbl-warp"></canvas><div class="sbl-panel"><img class="sbl-ikon" src="assets/img/ikon-roket.webp" alt=""><div class="sbl-judul">Rocket Fuel</div><div class="sbl-bar"><i></i></div><div class="sbl-info"><span class="sbl-tip">Menyiapkan roket…</span><b class="sbl-pct">0%</b></div></div></div>
+<script src="js/sb-pindah.js"></script>
+<div id="scene"></div>
+<div id="vig"></div>
+<div id="flash"></div>
+<div id="fade"></div>
+<canvas id="fx"></canvas>
+
+<!-- HUD atas saat bermain -->
+<header class="hud off" id="hud">
+  <a class="ic tutup" href="games.html" aria-label="Tutup game, kembali ke Portal Game"><i class="fa-solid fa-xmark"></i></a>
+  <button class="ic" id="bHome" aria-label="Menu utama"><i class="fa-solid fa-house"></i></button>
+  <div class="pill"><small id="hTier">MUDAH</small><span id="hLv">1/5</span></div>
+  <div class="sp"></div>
+  <div class="pill" aria-label="Bintang terkumpul"><svg width="20" height="20" viewBox="-60 -60 120 120" aria-hidden="true"><path class="sbstar" fill="#ffcb2e" stroke="#c77700" stroke-width="8"/></svg><span class="st" id="hStar">0</span></div>
+  <button class="ic js-mute" aria-label="Suara"><i class="fa-solid fa-volume-high"></i></button>
+</header>
+
+<!-- Panel target: cincin & kaleng -->
+<div class="plan rbp off" id="plan">
+  <div class="papan">
+    <div class="baris" id="rowT"></div>
+  </div>
+  <div class="tip" id="tip"></div>
+</div>
+
+<!-- Kontrol bawah: paket kaleng, hapus, luncurkan -->
+<div class="pad rbk off" id="pad">
+  <div class="pilih">
+    <div class="pk-judul">Pilih kotak bahan bakar</div>
+    <div class="packs" id="packs"></div>
+  </div>
+  <div class="act">
+    <button class="go" id="bGo" disabled><i class="fa-solid fa-rocket"></i> LUNCURKAN!</button>
+    <div class="lv" id="padLv">MISI 1 / 5</div>
+  </div>
+</div>
+
+<!-- Hitung mundur peluncuran -->
+<div class="hitung" id="hitung" aria-live="polite"><span class="hm" id="hMsg"></span></div>
+
+<!-- Layar judul -->
+<section class="scr on" id="sTitle">
+  <div class="corner"><a class="ic tutup" href="games.html" aria-label="Tutup game, kembali ke Portal Game"><i class="fa-solid fa-xmark"></i></a><button class="ic js-mute" aria-label="Suara"><i class="fa-solid fa-volume-high"></i></button></div>
+  <div class="ttl" id="ttl">
+    <h1 class="logo">ROCKET <span>FUEL</span></h1>
+    <p class="tag">Isi bahan bakarnya dengan pas supaya roketnya bisa terbang!</p>
+    <button class="btn tap" id="bPlay"><i class="fa-solid fa-play"></i> MAIN</button>
+  </div>
+</section>
+
+<!-- Layar pilih tingkat -->
+<section class="scr" id="sSel">
+  <div class="corner"><button class="ic" id="bSelBack" aria-label="Kembali"><i class="fa-solid fa-arrow-left"></i></button><button class="ic js-mute" aria-label="Suara"><i class="fa-solid fa-volume-high"></i></button></div>
+  <div class="selwrap">
+  <h2 class="h1">Pilih Tingkat</h2>
+  <p class="sub">Setiap tingkat berisi 5 misi</p>
+  <div class="cards">
+    <button class="card m" data-tier="mudah"><span class="gr" data-k="2"></span><span><b>Mudah</b><small>Gabungkan 2 kotak</small></span></button>
+    <button class="card s" data-tier="sedang"><span class="gr" data-k="3"></span><span><b>Sedang</b><small>Gabungkan 2–3 kotak</small></span></button>
+    <button class="card h" data-tier="sulit"><span class="gr" data-k="4"></span><span><b>Sulit</b><small>Banyak cara, ada kotak pengecoh</small></span></button>
+  </div>
+  </div>
+</section>
+
+<!-- Banner misi -->
+<div class="banner" id="banner"><span class="b1" id="bn1"></span><span class="b2" id="bn2"></span></div>
+
+<!-- Pop up berhasil -->
+<div class="pop" id="pWin">
+  <div class="box">
+    <div class="rib" id="wRib">HEBAT!</div>
+    <div class="stars" id="wStars"></div>
+    <p class="msg" id="wMsg"></p>
+    <div class="score"><small>SKOR MISI</small><span id="wScore">0</span></div>
+    <div class="row"><button class="btn" id="bNext">LANJUT</button></div>
+    <p class="auto bar" id="wAuto"></p>
+  </div>
+</div>
+
+<!-- Pop up gagal -->
+<div class="pop lose" id="pLose">
+  <div class="box">
+    <div class="rib">UPS!</div>
+    <div class="banding" id="lBanding"></div>
+    <p class="msg" id="lMsg"></p>
+    <p class="auto" id="lHint"></p>
+    <div class="row"><button class="btn cy" id="bRetry"><i class="fa-solid fa-rotate-right"></i> COBA LAGI</button><button class="btn gh" id="bLoseMenu">Ganti Tingkat</button></div>
+  </div>
+</div>
+
+<!-- Pop up akhir sesi -->
+<div class="pop" id="pEnd">
+  <div class="box">
+    <div class="rib">MISI SELESAI!</div>
+    <svg class="badge" id="badge" viewBox="0 0 120 132" aria-hidden="true"></svg>
+    <div class="rank" id="eRank"></div>
+    <div class="hasil"><div class="hs"><small>BINTANG</small><span><svg width="26" height="26" viewBox="-60 -60 120 120" aria-hidden="true"><path class="sbstar" fill="#ffcb2e" stroke="#c77700" stroke-width="8"/></svg><b id="eStarN">0</b></span></div><div class="hs"><small>SKOR</small><span><b id="eScore">0</b></span></div></div>
+    <div class="row">
+      <div class="duo"><button class="btn" id="bAgain"><i class="fa-solid fa-rotate-right"></i> MAIN LAGI</button><button class="btn hj" id="bEndMenu"><i class="fa-solid fa-layer-group"></i> GANTI TINGKAT</button></div>
+      <button class="btn gh" id="bEndHome"><i class="fa-solid fa-house"></i> Menu Utama</button>
+    </div>
+    <p class="auto bar" id="eAuto"></p>
+  </div>
+</div>
+
+<script>
+SBL.load([
+  { src: 'js/models-data.js', size: 1152443, check: function () { return !!window.SB_TEX; } },
+  { src: 'js/sfx-data.js', size: 329877, check: function () { return !!window.SB_SFX; } },
+  { src: 'js/roket-models.js', size: 225471, check: function () { return !!window.RB_GLB; } },
+  { src: 'js/roket-minigame.bundle.js', size: 774715, check: function () { return !!window.RB; } }
+], 0.86);
+</script>
+</body>
+</html>
