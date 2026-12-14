@@ -1,0 +1,124 @@
+/* Hanzi Master v2 — tampilan khusus (gaya dasar dari steam-minigame.css) */
+body.hzm{background:#1a0c44}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+.logo{color:#ffd23a}
+.logo span{color:#ff8fd0;text-shadow:0 4px 0 #b0306f,0 8px 0 #5a1240,0 18px 40px rgba(0,0,0,.6)}
+
+/* ---------- area main ---------- */
+.main{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:calc((max(12px,env(safe-area-inset-top)) + 62px) * var(--ui)) 14px max(14px,env(safe-area-inset-bottom));transition:opacity .45s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.main.off{opacity:0;transform:translateY(24px);pointer-events:none}
+.info{display:flex;align-items:center;gap:14px;padding:10px 16px 10px 10px;border-radius:24px;background:rgba(20,10,56,.62);border:1px solid rgba(255,190,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.info.hop{animation:infoIn .6s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes infoIn{0%{opacity:0;transform:scale(.7) translateY(-14px)}100%{opacity:1;transform:none}}
+.pic{width:76px;height:76px;flex:none;border-radius:20px;background:linear-gradient(160deg,#fff8ea,#ffe2ad);box-shadow:0 5px 0 #d19a46;display:grid;place-items:center}
+.pic-svg{width:84%;height:84%}
+.meta{display:flex;align-items:center;gap:12px}
+.hz{width:60px;height:60px;flex:none}
+.hz-svg{width:100%;height:100%}.hz-svg g{fill:#fff}
+.kata{display:flex;flex-direction:column;gap:4px}
+.py{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:5px 12px 5px 10px;border-radius:12px;font-family:Poppins,sans-serif;font-weight:800;font-size:20px;color:#2a1600;background:linear-gradient(#ffe36b,#ffb700);box-shadow:0 4px 0 #c77700;transition:transform .1s}
+.py:active{transform:translateY(3px);box-shadow:0 1px 0 #c77700}
+.py i{font-size:14px}
+.arti{display:flex;gap:8px;flex-wrap:wrap;font-weight:700;font-size:14px}
+.arti .en{color:#9fe7ff}.arti .id{color:#ffd3f0}
+.arti .en::after{content:"·";margin-left:8px;color:rgba(255,255,255,.4)}
+
+.papan{display:flex;flex-direction:column;align-items:center;gap:10px}
+.pad2{--s:320px;position:relative;width:var(--s);height:var(--s);border-radius:26px;background:radial-gradient(circle at 30% 20%,#fffdf6,#fff1d6 70%,#ffe3b3);box-shadow:0 8px 0 #c9883a,0 24px 50px rgba(0,0,0,.45),0 0 0 4px #ffd08a inset;touch-action:none;transition:box-shadow .4s}
+.pad2 .grid,.demo-pad .grid{position:absolute;inset:6%;width:88%;height:88%;fill:none;stroke:rgba(230,90,90,.45);stroke-width:.5;stroke-dasharray:2.2 1.8;vector-effect:non-scaling-stroke}
+.pad2 .grid{stroke-width:2}
+#writer,.fxl{position:absolute;inset:0}
+#writer svg{display:block}
+.fxl{pointer-events:none;overflow:visible}
+.fxl i{position:absolute;border-radius:3px;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.pad2.menang{animation:padWin 1.2s ease-out}
+@keyframes padWin{0%{box-shadow:0 8px 0 #c9883a,0 24px 50px rgba(0,0,0,.45),0 0 0 4px #ffd08a inset}30%{box-shadow:0 8px 0 #c9883a,0 0 60px 18px rgba(255,214,90,.9),0 0 0 6px #ffcb2e inset}100%{box-shadow:0 8px 0 #c9883a,0 24px 50px rgba(0,0,0,.45),0 0 0 4px #ffd08a inset}}
+.dots{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;max-width:90vw}
+.dots i{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.25);transition:background .2s,transform .25s cubic-bezier(.3,1.6,.5,1)}
+.dots i.now{border-color:#ffcb2e;transform:scale(1.15)}
+.dots i.ok{background:linear-gradient(#5ff0b0,#14a678);border-color:#9fffd6}
+.tip2{min-height:22px;font-weight:700;font-size:15px;color:#ffe9ff;text-align:center;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.tip2 b{color:#ffd23a}
+.tools{display:flex;gap:10px}
+.tl{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 16px;border-radius:15px;font-family:'Lilita One',Poppins,sans-serif;font-size:18px;letter-spacing:.02em;color:#fff;background:linear-gradient(#5b3ab8,#3c2290);box-shadow:0 5px 0 #24125e;transition:transform .08s,box-shadow .08s}
+.tl:active{transform:translateY(4px);box-shadow:0 1px 0 #24125e}
+.tl i{font-size:15px}
+
+/* layar lebar: kartu info di kiri, papan di kanan */
+@media (min-aspect-ratio:21/20){
+  .main{flex-direction:row;gap:clamp(20px,4vw,56px)}
+  .info{flex-direction:column;align-items:center;padding:20px;gap:14px;width:clamp(220px,24vw,300px)}
+  .info .pic{width:clamp(120px,14vw,170px);height:clamp(120px,14vw,170px);border-radius:28px;box-shadow:0 7px 0 #d19a46}
+  .meta{flex-direction:column;gap:10px}
+  .hz{width:clamp(70px,8vw,96px);height:clamp(70px,8vw,96px)}
+  .kata{align-items:center}.py{align-self:center;font-size:24px}
+  .arti{justify-content:center;font-size:16px}
+}
+@media (max-height:520px) and (min-aspect-ratio:21/20){.info{padding:12px;gap:8px}.info .pic{width:90px;height:90px}.hz{width:56px;height:56px}.tools .tl{height:40px;font-size:15px}}
+
+/* ---------- layar judul: kartu contoh menulis ---------- */
+.demo{position:relative;margin-top:clamp(18px,4vh,40px);display:flex;align-items:center;gap:18px;padding:16px 22px 16px 16px;border-radius:28px;background:rgba(20,10,56,.55);border:1px solid rgba(255,190,255,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 18px 40px rgba(0,0,0,.35);opacity:0}
+#sTitle.masuk .demo{animation:upIn .7s .7s both}
+.demo.hop .demo-pic{animation:picPop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes picPop{0%{transform:scale(.4) rotate(-10deg)}100%{transform:none}}
+.demo-pic{width:clamp(80px,12vw,120px);height:clamp(80px,12vw,120px);border-radius:24px;background:linear-gradient(160deg,#fff8ea,#ffe2ad);box-shadow:0 6px 0 #d19a46;display:grid;place-items:center}
+.demo-pad{position:relative;border-radius:22px;background:radial-gradient(circle at 30% 20%,#fffdf6,#ffe7bf);box-shadow:0 6px 0 #c9883a;padding:4px}
+.demo-pad .grid{stroke-width:1.6}
+#demoWriter{position:relative}
+.demo-txt{display:flex;flex-direction:column;gap:4px;min-width:110px}
+.demo-txt b{font-size:clamp(22px,3vw,30px);font-weight:800;color:#ffd23a}
+.demo-txt span{font-weight:700;color:#e8dcff}
+@media (max-width:640px){.demo{flex-wrap:wrap;justify-content:center;gap:10px;padding:12px}.demo-txt{align-items:center;min-width:0;width:100%}}
+
+/* ---------- kartu tingkat ---------- */
+.hzm .card .gr{display:grid;place-items:center;padding:6px;background:rgba(0,0,0,.2)}
+.card-hz{width:100%;height:100%}
+
+/* ---------- banner & pop up ---------- */
+.b2 .bn-hz{width:1.05em;height:1.05em;vertical-align:-.16em;filter:drop-shadow(0 4px 0 #26357a)}
+.b2 span{color:#ffd23a}
+.w-char{display:flex;align-items:center;justify-content:center;gap:16px;margin:16px 0 0}
+.w-pic{width:92px;height:92px;padding:8px;border-radius:24px;background:linear-gradient(160deg,#fff8ea,#ffe2ad);box-shadow:0 5px 0 #d19a46}
+.w-hz{width:92px;height:92px;padding:6px;border-radius:24px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18)}
+.w-hz-svg{width:100%;height:100%}.w-hz-svg g{fill:#fff}
+.pop.on .w-char>*{animation:wig .7s cubic-bezier(.3,1.6,.5,1) both}.pop.on .w-char>*:nth-child(2){animation-delay:.12s}
+#pWin .stars{margin-top:10px;height:80px}#pWin .stars svg{width:64px;height:64px}#pWin .stars svg:nth-child(2){width:80px;height:80px}
+.msg b{color:#ffd23a}
+.e-chars{display:flex;justify-content:center;gap:12px;margin:18px 0 6px}
+.e-chars span{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.e-hz{width:58px;height:58px}.e-hz g{fill:#fff}
+.e-chars small{font-weight:800;color:#ffd23a}
+.kredit{margin:8px 0 0;font-size:10px;color:rgba(200,215,255,.5)}
+@media (max-height:520px){.w-pic,.w-hz{width:64px;height:64px}.e-hz{width:42px;height:42px}}
+.hzm #pWin{justify-content:center;align-items:center;padding:44px 20px 20px}
+.info,.dots,.tip2,.tools,.demo{zoom:var(--ui)}
+
+/* kesempatan (hati), nomor urut goresan saat tutorial, gagal */
+.lives{display:flex;gap:6px;justify-content:center;min-height:18px;font-size:16px;zoom:var(--ui)}
+.lives i{color:#ff5f8f;filter:drop-shadow(0 2px 0 #8d1734);transition:color .3s,transform .3s}
+.lives i.habis{color:rgba(255,255,255,.18);filter:none}
+.fxl .nomor{position:absolute;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font:900 15px Poppins,sans-serif;color:#fff;background:linear-gradient(#ff7ab6,#e0327a);box-shadow:0 3px 0 #8d1745,0 0 0 3px #fff;transform:translate(-50%,-50%) scale(0);z-index:3}
+.pad2.gagal{animation:padGagal .7s ease-out}
+@keyframes padGagal{0%,100%{box-shadow:0 8px 0 #c9883a,0 24px 50px rgba(0,0,0,.45),0 0 0 4px #ffd08a inset}30%{box-shadow:0 8px 0 #c9883a,0 0 50px 14px rgba(255,70,110,.85),0 0 0 6px #ff5f8f inset}}
+.l-hz{width:1.5em;height:1.5em;vertical-align:-.4em}
+#wMsg small{font-size:12px;font-weight:600;color:#c9b8ff}
+/* judul: satu baris, contoh menulis lebih besar & tidak terlalu ke bawah */
+body.hzm #sTitle{justify-content:center;padding-top:56px;padding-bottom:16px}
+body.hzm .demo{margin-top:clamp(14px,3vh,28px)}
+.hzm #pLose{justify-content:center;align-items:center;padding:44px 20px 20px}
+/* v2.1b: nyawa di kartu tingkat, tombol Contoh = 1 nyawa, deretan huruf rapi di hasil akhir */
+.nyawa{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:4px 14px 5px;border-radius:99px;background:rgba(0,0,0,.24);font-family:'Lilita One',Poppins,sans-serif;font-size:26px;line-height:1;color:#ffd23a;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.nyawa i{font-size:21px;color:#ff6b9a;filter:drop-shadow(0 2px 0 #8d1734)}
+.demo-b i{color:#ff7aa5}
+.tl.mati{opacity:.45;filter:grayscale(.7)}
+.e-chars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:20px 0 4px}
+.e-chars span{min-width:0;padding:8px 2px 6px;border-radius:16px}
+.e-hz{width:100%;max-width:54px;height:auto;aspect-ratio:1}
+.e-chars small{font-size:13px}
+.kredit-j{position:absolute;left:0;right:0;bottom:max(8px,env(safe-area-inset-bottom));margin:0;text-align:center;font-size:10px;font-weight:600;color:rgba(200,215,255,.45);pointer-events:none}
+@media (max-width:760px){
+  .hzm .card{grid-template-columns:72px 1fr auto}
+  .hzm .card .nyawa{margin:0;font-size:24px}
+}
+@media (max-height:520px) and (min-aspect-ratio:21/20){.hzm .card{grid-template-columns:none}.hzm .card .nyawa{margin-top:6px;font-size:20px}.kredit-j{display:none}}

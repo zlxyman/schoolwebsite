@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Vocab Master · Game Mandarin Sedaya Bintang</title>
+<meta name="theme-color" content="#3aa8f0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Noto+Sans+SC:wght@700;900&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/sb-pindah.css">
+<link rel="stylesheet" href="css/steam-minigame.css">
+<link rel="stylesheet" href="css/vocab-minigame.css">
+<script>
+window.sbErr = function (msg) {
+  var d = document.getElementById('sb-err');
+  if (!d) { d = document.createElement('div'); d.id = 'sb-err'; d.style.cssText = 'position:fixed;left:12px;right:12px;top:12px;z-index:9999;background:#7f1d1d;color:#fff;font:13px/1.45 sans-serif;padding:10px 14px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.4)'; (document.body || document.documentElement).appendChild(d); }
+  d.textContent = 'Game gagal dimuat: ' + msg;
+};
+window.addEventListener('error', function (e) {
+  if (e.target && e.target !== window && e.target.src) { window.sbErr('file ' + e.target.src.split('/').pop() + ' tidak termuat'); return; }
+  if (e.message) window.sbErr(e.message + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : ''));
+}, true);
+window.addEventListener('unhandledrejection', function (e) { window.sbErr(String((e.reason && e.reason.message) || e.reason)); });
+</script>
+</head>
+<body class="vm">
+<div id="sbLoad" class="sbl on"><canvas class="sbl-warp"></canvas><div class="sbl-panel"><img class="sbl-ikon" src="assets/img/ikon-vocab.webp" alt=""><div class="sbl-judul">Vocab Master</div><div class="sbl-bar"><i></i></div><div class="sbl-info"><span class="sbl-tip">Menyiapkan pulau…</span><b class="sbl-pct">0%</b></div></div></div>
+<script src="js/sb-pindah.js"></script>
+<div id="scene"></div>
+<div id="vig"></div>
+<div id="flash"></div>
+<canvas id="fx"></canvas>
+<div id="fly"></div>
+
+<header class="hud off" id="hud">
+  <a class="ic tutup" href="games.html" aria-label="Tutup game, kembali ke Portal Game"><i class="fa-solid fa-xmark"></i></a>
+  <button class="ic" id="bHome" aria-label="Menu utama"><i class="fa-solid fa-house"></i></button>
+  <div class="pill pulau"><small id="hZone">PULAU 1/3</small><span id="hName">Pulau Makanan</span></div>
+  <div class="prog" id="prog"></div>
+  <div class="sp"></div>
+  <div class="pill" aria-label="Bintang"><i class="fa-solid fa-star bint"></i><span class="st" id="hStar">0</span></div>
+  <button class="ic js-mute" aria-label="Suara"><i class="fa-solid fa-volume-high"></i></button>
+</header>
+
+<!-- soal: dengar kata -->
+<div class="soal" id="soal">
+  <button class="dengar" id="bDengar" aria-label="Dengarkan lagi"><i class="fa-solid fa-volume-high"></i></button>
+  <div class="kata"><small id="qLbl">Cari benda ini:</small><b id="qHz">苹果</b><span id="qPy">píngguǒ</span></div>
+</div>
+
+<!-- kenalan -->
+<div class="kenal" id="kenal"><small id="kTitle">Kenalan dulu, yuk!</small><b id="kHz">苹果</b><span id="kPy">píngguǒ</span><em id="kId">apel</em></div>
+<button class="btn gh skip off" id="bSkip">Lewati <i class="fa-solid fa-forward"></i></button>
+
+<!-- teks narator -->
+<div class="cap" id="cap" aria-live="polite"></div>
+
+<!-- selesai kenalan: ulangi atau mulai -->
+<div class="siap" id="siap">
+  <b>Sudah kenal semua?</b>
+  <div class="row">
+    <button class="btn gh" id="bUlangK"><i class="fa-solid fa-rotate-left"></i> ULANGI</button>
+    <button class="btn" id="bMulai"><i class="fa-solid fa-play"></i> MULAI <span class="n" id="mulaiN">5</span><i class="isi"></i></button>
+  </div>
+</div>
+
+<!-- kartu jawaban -->
+<div class="kartu" id="kartu"><small id="kartuL">Apa nama benda ini?</small><div class="isi" id="kartuIsi"></div></div>
+
+<!-- bonus -->
+<div class="bonus" id="bonus"><div class="bar" id="bonusBar"><i></i></div><div class="cnt"><i class="fa-solid fa-hand-sparkles"></i> <b id="bonusN">0</b><small>/5</small></div></div>
+
+<!-- layar judul -->
+<section class="scr on" id="sTitle">
+  <div class="corner"><a class="ic tutup" href="games.html" aria-label="Tutup game, kembali ke Portal Game"><i class="fa-solid fa-xmark"></i></a><button class="ic js-mute" aria-label="Suara"><i class="fa-solid fa-volume-high"></i></button></div>
+  <div class="ttl" id="ttl">
+    <h1 class="logo">VOCAB <span>MASTER</span></h1>
+    <p class="tag">Dengar, lihat, lalu tebak bendanya dalam bahasa Mandarin!</p>
+    <div class="info"><span><i class="fa-solid fa-earth-asia"></i> 3 pulau</span><span><i class="fa-solid fa-cube"></i> 18 benda</span></div>
+    <button class="btn tap" id="bPlay"><i class="fa-solid fa-play"></i> MAIN</button>
+  </div>
+  <p class="kredit">Model 3D: Kenney &amp; Quaternius (CC0)</p>
+</section>
+
+<div class="banner" id="banner"><span class="b1" id="bn1"></span><span class="b2" id="bn2"></span></div>
+
+<!-- hasil per pulau -->
+<div class="pop" id="pPulau">
+  <div class="box">
+    <div class="rib" id="pzRib">PULAU 1 SELESAI!</div>
+    <div class="stars" id="pzStars"></div>
+    <div class="rank" id="pzRank"></div>
+    <p class="pz-msg" id="pzMsg"></p>
+    <div class="pz-bonus" id="pzBonus"></div>
+    <div class="row">
+      <button class="btn gh" id="pzUlang"><i class="fa-solid fa-rotate-left"></i> ULANGI</button>
+      <button class="btn" id="pzLanjut"><span id="pzLanjutT">LANJUT</span> <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+    <button class="btn gh kecil" id="pzHome"><i class="fa-solid fa-house"></i> Menu Utama</button>
+    <p class="auto bar" id="pzAuto"></p>
+  </div>
+</div>
+
+<!-- hasil akhir -->
+<div class="pop" id="pEnd">
+  <div class="box">
+    <div class="rib">SEMUA PULAU SELESAI!</div>
+    <div class="stars" id="eStars"></div>
+    <div class="rank" id="eRank"></div>
+    <div class="e-total"><i class="fa-solid fa-star"></i> <b id="eTotal">0</b><small>/ 12 bintang</small></div>
+    <div class="e-pulau" id="ePulau"></div>
+    <small class="lbl">Ketuk untuk mendengar lagi</small>
+    <div class="kata-grid" id="eKata"></div>
+    <div class="row">
+      <button class="btn" id="bAgain"><i class="fa-solid fa-rotate-right"></i> MAIN LAGI</button>
+      <button class="btn gh" id="bEndHome"><i class="fa-solid fa-house"></i> Menu Utama</button>
+    </div>
+    <p class="auto bar" id="eAuto"></p>
+  </div>
+</div>
+
+<script>
+SBL.load([
+  { src: 'js/sfx-data.js', size: 329877, check: function () { return !!window.SB_SFX; } },
+  { src: 'js/vocab-vo.js', size: 143, check: function () { return !!window.VM_VO; } },
+  { src: 'js/vocab-models.js', size: 2010982, check: function () { return !!window.VB_GLB; } },
+  { src: 'js/vocab-minigame.bundle.js', size: 654061, check: function () { return !!window.VM; } }
+], 0.86);
+</script>
+</body>
+</html>

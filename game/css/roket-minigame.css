@@ -1,0 +1,81 @@
+/* Roket Bintang — tambahan di atas gaya Astro Logic (steam-minigame.css) */
+#fade{position:fixed;inset:0;background:#03061a;opacity:0;pointer-events:none;z-index:37}
+
+/* panel target: angka + lingkaran (tanpa bintang). Saat hitung mundur lingkaran terisi satu per satu */
+.rbp{transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.rbp .papan{--sz:clamp(20px,calc((100vw - 96px) / var(--n,8)),34px);display:flex;flex-direction:column;gap:6px;padding:9px 14px 9px 10px;border-radius:20px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.rbp .baris{display:flex;align-items:center;gap:5px;min-height:var(--sz)}
+.rbp .angka{min-width:calc(var(--sz) * 1.3);flex:none;text-align:center;font-family:'Lilita One',Poppins,sans-serif;font-weight:400;font-size:calc(var(--sz) * 1.05);line-height:1;color:#ffd23a;text-shadow:0 2px 0 #8a4b00;transition:color .2s}
+.rbp .angka.merah{color:#ff4d6d;text-shadow:0 2px 0 #5a0f20}
+.rbp .angka.pas{color:#7dffc4;text-shadow:0 2px 0 #0f6b4c}
+.rbp .ci{width:var(--sz);height:var(--sz);flex:none;display:grid;place-items:center;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.rbp .ci svg{width:88%;height:88%;overflow:visible}
+.rbp .cincin{color:#6febff;filter:drop-shadow(0 0 4px rgba(111,235,255,.55))}
+.rbp .cincin.nyala{color:#ffb23a;transform:scale(1.12);filter:drop-shadow(0 0 8px rgba(255,170,40,.95))}
+.rbp .cincin.nyala svg circle{fill:#ffd23a}
+.rbp .cincin.abu{color:#5b6585;filter:none;opacity:.85}
+.rbp .cincin.merah{color:#ff4d6d;filter:drop-shadow(0 0 8px rgba(255,60,90,.95));animation:merahKedip .5s ease-in-out infinite alternate}
+.rbp .cincin.merah svg circle{fill:#ff4d6d}
+@keyframes merahKedip{from{transform:scale(1)}to{transform:scale(1.18)}}
+.rbp.cd{transform:translateX(-50%) scale(calc(var(--ui,1) * 1.35));transform-origin:50% 0}
+.rbp .tip{margin-top:2px}
+.rbp.cd .tip{display:none}
+
+/* panel bawah: kotak bahan bakar (besar & mengajak diklik) + tombol luncurkan */
+.rbk{align-items:flex-end;gap:18px;padding:12px 18px 14px}
+.rbk .pilih{display:flex;flex-direction:column;align-items:center;gap:10px}
+.pk-judul{font-family:'Lilita One',Poppins,sans-serif;font-size:18px;letter-spacing:.03em;color:#ffd23a;text-shadow:0 2px 0 #7a3c00;white-space:nowrap}
+.pk-judul i{margin-right:6px}
+.rbk .packs{display:flex;gap:12px;padding-bottom:4px}
+.pk{position:relative;width:96px;height:96px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;border-radius:22px;padding:6px;background:linear-gradient(#ffffff,#e8eefc);border:3px solid #ffffff;box-shadow:0 7px 0 #8f9cc8,0 14px 28px rgba(10,20,60,.45);animation:ajak 1.8s ease-in-out var(--d,0s) infinite;transition:filter .2s,box-shadow .2s,background .2s}
+.pk .kal{flex:1;display:grid;grid-template-columns:repeat(var(--c),auto);gap:3px 4px;justify-content:center;align-content:center}
+.pk .kal svg{display:block;width:calc(var(--w) * var(--ks,1));height:calc(var(--w) * var(--ks,1) * 1.667);filter:drop-shadow(0 2px 0 rgba(27,42,107,.18))}
+.pk b{display:block;margin-top:3px;min-width:24px;padding:0 7px;border-radius:9px;background:#1b2a6b;color:#fff;font-family:Poppins,sans-serif;font-weight:800;font-size:13px;line-height:19px;text-align:center}
+.pk.dipakai b{background:#0b5a3f}
+.pk .cek{position:absolute;top:-11px;right:-11px;width:32px;height:32px;border-radius:50%;display:none;place-items:center;background:#3ef0b0;color:#05462f;border:3px solid #fff;font-size:14px;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.pk:active{transform:translateY(6px);box-shadow:0 1px 0 #8f9cc8}
+.pk.dipakai{animation:none;transform:translateY(6px);background:linear-gradient(#d9fff0,#b9f5dc);border-color:#3ef0b0;box-shadow:0 1px 0 #2a9d76,0 0 0 4px rgba(62,240,176,.45)}
+.pk.dipakai .cek{display:grid}
+.pk:disabled{animation:none;filter:grayscale(1) brightness(.5);cursor:default}
+@keyframes ajak{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(-7px) rotate(-2deg)}60%{transform:translateY(-7px) rotate(2deg)}}
+.rbk .act{gap:8px}
+.rbk .go{min-width:176px;height:64px;font-size:24px;display:flex;align-items:center;justify-content:center;gap:10px}
+.rbk .go i{font-size:20px}
+
+.hitung{position:fixed;left:0;right:0;top:calc(max(12px,env(safe-area-inset-top)) + 150px);text-align:center;z-index:31;pointer-events:none;opacity:0;transition:opacity .3s}
+.hitung.on{opacity:1}
+.hitung .hm{display:block;white-space:nowrap;font-family:'Lilita One',Poppins,sans-serif;font-size:clamp(40px,6.5vh,60px);color:#ff4d6d;text-shadow:0 5px 0 #5a0f20,0 12px 30px rgba(0,0,0,.5);opacity:0}
+
+/* pop up gagal: bandingkan cincin & kaleng */
+.banding{display:flex;justify-content:center;gap:12px;margin:26px 0 8px}
+.banding span{min-width:112px;padding:8px 14px 6px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.banding small{display:block;font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--mut)}
+.banding b{font-family:'Lilita One',Poppins,sans-serif;font-weight:400;font-size:42px;line-height:1.1;color:#6febff}
+.banding .kurang b,.banding .lebih b{color:#ff6b86}
+
+/* kartu tingkat: jumlah kotak yang digabung */
+.rb .card .gr{display:flex;align-items:center;justify-content:center;gap:4px;padding:8px 6px;background:rgba(0,0,0,.2)}
+.rb .card .gr .pkm i{font-size:22px;color:#ffffff;filter:drop-shadow(0 2px 0 rgba(0,0,0,.3))}
+.rb .card .gr .g4{display:grid;grid-template-columns:repeat(2,auto);gap:4px}.rb .card .gr .g4 i{font-size:19px;color:#fff;filter:drop-shadow(0 2px 0 rgba(0,0,0,.3))}
+.rb .card .gr[data-k="3"] .pkm i{font-size:19px}
+.rb .card .gr em{font-style:normal;font-family:'Lilita One',Poppins,sans-serif;font-size:18px;color:#fff;opacity:.85}
+
+@media (max-width:760px){
+  .rb .card .gr{width:76px;height:64px;gap:2px}
+  .rb .card .gr .pkm i,.rb .card .gr[data-k="3"] .pkm i{font-size:15px}.rb .card .gr .g4 i{font-size:15px}.rb .card .gr em{font-size:13px}
+  .rbk{flex-direction:column;align-items:stretch;gap:10px;padding:10px 10px 12px;width:calc(100vw - 16px)}
+  .rbk .packs{justify-content:center;flex-wrap:wrap;gap:12px 10px;max-width:340px;margin:0 auto}
+  .pk{width:min(84px,calc((100vw - 76px) / 3));height:min(84px,calc((100vw - 76px) / 3));border-radius:20px;--ks:.86}
+  .rbp.cd{transform:translateX(-50%) scale(calc(var(--ui,1) * 1.12))}
+  .pk-judul{font-size:16px}
+  .rbk .act{flex-direction:row;align-items:center;justify-content:center;gap:12px}
+  .rbk .go{min-width:0;flex:1;max-width:260px;height:54px;font-size:21px}
+}
+@media (max-height:500px){
+  .pk{width:70px;height:70px;--ks:.7}.pk b{font-size:11px;line-height:16px;margin-top:1px}
+  .pk-judul{display:none}
+  .rbk .go{height:50px}
+  .hitung{top:100px}.rbp.cd{transform:translateX(-50%) scale(calc(var(--ui,1) * 1.1))}
+  .rb .card{display:block}
+  .rbp .papan{--sz:clamp(18px,calc((100vw - 96px) / var(--n,8)),26px);padding:6px 10px}
+}
