@@ -258,7 +258,7 @@ html.ent.go .hero-in>:nth-child(1){transition-delay:.25s}html.ent.go .hero-in>:n
       <li><a href="index.html#jenjang">Jenjang <i class="ti ti-chevron-down"></i></a>
         <ul class="drop dp-j"><li style="--i:0"><a class="dp-pc" href="preschool.html"><span class="dp-im"><img data-src="aset/beranda/jenjang-preschool-800.webp" alt="" width="800" height="450" decoding="async"></span><span class="dp-tx"><span><b>Preschool &amp; Kindergarten</b><small>KB dan TK · usia 2–6 tahun</small></span><span class="dp-go"><i class="ti ti-arrow-up-right"></i></span></span></a></li><li style="--i:1"><a class="dp-pc" href="primary.html"><span class="dp-im"><img data-src="aset/beranda/jenjang-primary-800.webp" alt="" width="800" height="450" decoding="async"></span><span class="dp-tx"><span><b>Primary School</b><small>SD · mulai usia 6–7 tahun</small></span><span class="dp-go"><i class="ti ti-arrow-up-right"></i></span></span></a></li><li class="dp-soon" style="--i:2"><a class="dp-row dis" aria-disabled="true" tabindex="-1"><span class="dp-ic"><i class="ti ti-hourglass"></i></span><span><b>SMP dan SMA</b><small>Segera hadir</small></span></a></li></ul></li>
       <li><a href="index.html#core">Keunggulan Kami <i class="ti ti-chevron-down"></i></a>
-        <ul class="drop dp-k"><li style="--i:0"><a class="dp-pc" href="budi-pekerti.html"><span class="dp-im"><img data-src="aset/beranda/core-budi-pekerti-800.webp" alt="" width="800" height="450" decoding="async"></span><span class="dp-tx"><span><b>Budi Pekerti</b><small>10 Nilai Moral dan Nilai Di&nbsp;Zi&nbsp;Gui</small></span><span class="dp-go"><i class="ti ti-arrow-up-right"></i></span></span></a></li><li style="--i:1"><a class="dp-pc" href="trilingual.html"><span class="dp-im"><img data-src="aset/beranda/core-trilingual-800.webp" alt="" width="800" height="450" decoding="async"></span><span class="dp-tx"><span><b>Trilingual</b><small>Mandarin, Inggris, dan Indonesia</small></span><span class="dp-go"><i class="ti ti-arrow-up-right"></i></span></span></a></li><li style="--i:2"><a class="dp-pc" href="steam.html"><span class="dp-im"><img data-src="aset/beranda/core-steam-800.webp" alt="" width="800" height="450" decoding="async"></span><span class="dp-tx"><span><b>STEAM</b><small>Mengamati, merancang, dan mencari solusi</small></span><span class="dp-go"><i class="ti ti-arrow-up-right"></i></span></span></a></li></ul></li>
+        <ul class="drop dp-k"><li style="--i:0"><a class="dp-pc" href="budi-pekerti.html"><span class="dp-im"><img data-src="aset/beranda/core-budi-pekerti-800.webp" alt="" width="800" height="450" decoding="async"></span><span class="dp-tx"><span><b>Budi Pekerti</b><small>10 Nilai Moral dan Nilai Di&nbsp;Zi&nbsp;Gui</small></span><span class="dp-go"><i class="ti ti-arrow-up-right"></i></span></span></a></li><li style="--i:1"><a class="dp-pc" href="trilingual.html"><span class="dp-im"><img data-src="aset/beranda/core-trilingual-800.webp" alt="" width="800" height="450" decoding="async"></span><span class="dp-tx"><span><b>Trilingual</b><small>Mandarin, Inggris, dan Indonesia</small></span><span class="dp-go"><i class="ti ti-arrow-up-right"></i></span></span></a></li><li style="--i:2"><a class="dp-pc" href="steam.html"><span class="dp-im"><img data-src="aset/beranda/core-steam-800.webp" alt="" width="800" height="450" decoding="async"></span><span class="dp-tx"><span><b>STEAM</b><small>Pendekatan kurikulum Singapura untuk matematika</small></span><span class="dp-go"><i class="ti ti-arrow-up-right"></i></span></span></a></li></ul></li>
       <li><a href="admission.html">Admission</a></li>
     </ul>
     <div class="nbt"><a class="btn b-line" href="https://s.id/sbschoolvisit">School Visit<span class="ar"><i class="ti ti-arrow-right"></i></span></a><a class="btn b-navy" href="https://wa.me/6281389772288">Info Pendaftaran<span class="ar"><i class="ti ti-brand-whatsapp"></i></span></a></div>
@@ -405,7 +405,8 @@ html.ent.go .hero-in>:nth-child(1){transition-delay:.25s}html.ent.go .hero-in>:n
 .kmp-c{position:relative;border-radius:12px;overflow:hidden;display:block;color:#fff;isolation:isolate;box-shadow:0 1px 2px rgba(21,53,100,.06),0 14px 34px rgba(21,53,100,.1)}
 .kmp-on .ph{border-radius:0;height:100%}
 .kmp-on::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(15,36,71,0) 40%,rgba(15,36,71,.85))}
-@media (hover:hover) and (pointer:fine){.kmp-on:hover .ph img{transform:scale(1.05)}}
+.kmp-c{transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .7s cubic-bezier(.2,.8,.2,1)}.kmp-c .ph img{transition:transform 1.4s cubic-bezier(.2,.8,.2,1),filter .7s}.kmp-on .btn,.kmp-on .btn .ar{transition:background .45s ease,color .45s ease,border-color .45s ease}.kmp-on .btn .ar i{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover) and (pointer:fine){.kmp-on:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(21,53,100,.06),0 26px 50px rgba(21,53,100,.16)}.kmp-on:hover .ph img{transform:scale(1.04)}.kmp-on:hover .btn .ar i{transform:rotate(45deg)}}
 .kmp-b{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:clamp(18px,2.4vw,30px);display:flex;align-items:flex-end;gap:14px 18px;flex-wrap:wrap}
 .kmp-t{flex:1 1 220px;min-width:0}
 .kmp-t .lab{color:var(--yel)}
@@ -507,13 +508,13 @@ html.ent.go .hero-in>:nth-child(1){transition-delay:.25s}html.ent.go .hero-in>:n
   <div class="ph foto" id="heroPh"><img src="aset/beranda/kampus-bandung-1600.webp" srcset="aset/beranda/kampus-bandung-800.webp 800w, aset/beranda/kampus-bandung-1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="" fetchpriority="high" decoding="async"></div>
   <div class="wrap hero-in">
     <div class="crumb"><a href="index.html">Beranda</a><i class="ti ti-chevron-right"></i><span>Profil Sekolah</span></div>
-    <h1>Mengenal <span style="color:var(--yel)">Sedaya Bintang</span></h1>
-    <p>Sekolah terpadu untuk KB, TK, dan SD</p>
+    <h1>Mengenal Sekolah Terpadu <span style="color:var(--yel)">Sedaya Bintang</span></h1>
   </div>
 </section>
 
 <section class="sec"><div class="wrap">
-  <p class="say" id="say">Sekolah Terpadu Sedaya Bintang didirikan oleh Summarecon dengan budi pekerti sebagai dasar setiap keterampilan dan pengetahuan si kecil.</p>
+  <div class="pita"><i></i><i></i><i></i></div><div class="lab" style="margin-bottom:14px">Visi</div>
+  <p class="say" id="say">Sekolah berasaskan Pancasila dengan standar mutu yang tinggi, melalui pendidikan budi pekerti, pengajaran tiga bahasa, dan pengembangan daya berpikir kritis.</p>
 </div></section>
 
 <section class="sec" id="sambutan" style="padding-top:0"><div class="wrap">
@@ -530,37 +531,36 @@ html.ent.go .hero-in>:nth-child(1){transition-delay:.25s}html.ent.go .hero-in>:n
 </div></section>
 
 <style>
-/* Bagian dari Summarecon: video pembina (utama) + kartu Pahoa */
-.sx{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:stretch}
-.sx-v,.sx-p{position:relative;background:#fff;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(21,53,100,.05),0 16px 36px -20px rgba(21,53,100,.3)}
-.sx-pl{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;margin:0;background:#1E3A66;cursor:pointer;overflow:hidden;color:#fff;font:inherit;text-align:left;-webkit-tap-highlight-color:transparent}
-.sx-pl .ph,.sx-f .ph{position:absolute;inset:0;border-radius:0}
-.sx-pl .ph img,.sx-f .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
-@media (hover:hover) and (pointer:fine){.sx-pl:hover .ph img,.sx-p:hover .sx-f img{transform:scale(1.04)}}
-.sx-pl::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,26,51,0) 42%,rgba(10,26,51,.8) 100%);pointer-events:none}
-.sx-btn{position:absolute;left:50%;top:42%;z-index:2;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:#fff;color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 14px 34px rgba(5,15,35,.35);transition:transform .5s cubic-bezier(.2,.8,.2,1),background .3s}
+/* Bagian dari Summarecon: 2 kartu sama besar, sampul 16:9 + logo menempel di tepi sampul.
+   Video Summarecon: isi data-src di #sxPlay lalu hapus atribut hidden; video diputar di popup, kartu tidak bertambah tinggi. */
+.sx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px);align-items:stretch}
+.sx-c{position:relative;background:#fff;border-radius:16px;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(21,53,100,.05),0 18px 40px -22px rgba(21,53,100,.35);transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .7s cubic-bezier(.2,.8,.2,1)}
+.sx-m{position:relative;aspect-ratio:16/9;border-radius:16px 16px 0 0;overflow:hidden;background:#1E3A66}
+.sx-m>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.sx-m::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(10,26,51,0) 55%,rgba(10,26,51,.38) 100%)}
+@media (hover:hover) and (pointer:fine){.sx-c:hover{transform:translateY(-6px);box-shadow:0 2px 4px rgba(21,53,100,.06),0 28px 54px -20px rgba(21,53,100,.38)}.sx-c:hover .sx-m>img{transform:scale(1.04)}}
+.sx-lg{position:absolute;left:clamp(16px,2.2vw,26px);top:0;z-index:3;height:68px;transform:translateY(-50%);padding:11px 16px;background:#fff;border-radius:14px;box-shadow:0 10px 26px rgba(21,53,100,.18);display:flex;align-items:center;justify-content:center}
+.sx-lg img{display:block;height:100%;width:auto}
+.sx-lg.sq{width:68px;padding:9px}
+.sx-b{position:relative;flex:1;padding:calc(34px + 12px) clamp(18px,2.4vw,28px) clamp(20px,2.4vw,28px)}
+.sx-b .lab{font-size:12px}
+.sx h3{font-size:clamp(19px,1.8vw,24px);letter-spacing:-.025em;line-height:1.22;margin:6px 0 8px;color:var(--navy)}
+.sx p{margin:0;font-size:15.5px;line-height:1.55}
+.sx-pl{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;border:0;padding:0;margin:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sx-pl[hidden]{display:none}
+.sx-btn{position:relative;width:72px;height:72px;border-radius:50%;background:#fff;color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 12px 30px rgba(0,0,0,.25);transition:transform .45s cubic-bezier(.2,.8,.2,1),background .3s}
 .sx-btn i{margin-left:4px}
 .sx-btn::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.85);animation:sxRing 2.8s cubic-bezier(.2,.6,.3,1) infinite;pointer-events:none}
 @keyframes sxRing{0%{transform:scale(1);opacity:.85}70%,100%{transform:scale(1.6);opacity:0}}
 @media (hover:hover) and (pointer:fine){.sx-pl:hover .sx-btn{transform:scale(1.08);background:var(--yel)}}
 .sx-pl:focus-visible{outline:3px solid var(--yel);outline-offset:-3px}
-.sx-who{position:absolute;left:clamp(18px,2.4vw,28px);right:clamp(18px,2.4vw,28px);bottom:clamp(16px,2.2vw,24px);z-index:2}
-.sx-who b{display:block;font-size:clamp(18px,1.8vw,22px);letter-spacing:-.02em}
-.sx-who small{display:block;margin-top:3px;font-size:13.5px;color:rgba(255,255,255,.86)}
-.sx-b{padding:clamp(20px,2.4vw,28px)}
-.sx-h{display:flex;align-items:center;gap:14px;margin-bottom:10px}
-.sx-logo{flex:none;width:48px;height:48px;border-radius:10px;font-size:10px}
-.sx-pl .ph{align-items:flex-start;justify-content:flex-start;padding:16px}
-.sx h3{font-size:clamp(19px,1.8vw,24px);letter-spacing:-.025em;line-height:1.2;margin:0;color:var(--navy)}
-.sx p{margin:0;font-size:15px}
-.sx-f{position:relative;flex:1;min-height:220px;overflow:hidden}
 @media(max-width:760px){
- .sx{grid-template-columns:minmax(0,1fr);gap:14px}
- .sx-btn{top:34%;width:62px;height:62px;margin:-31px 0 0 -31px;font-size:24px}
- .sx-who small{font-size:12.5px}
- .sx-b{padding:18px}.sx-h{gap:12px;margin-bottom:8px}.sx-logo{width:40px;height:40px}
- .sx-p{flex-direction:row;min-height:150px}.sx-p .sx-f{flex:none;width:min(38%,240px);min-height:0}.sx-p .sx-b{padding:16px}.sx-p .sx-logo{display:none}.sx-p .sx-h{margin-bottom:6px}
- .sx h3{font-size:18px}.sx p{font-size:14px;line-height:1.5}}
+ .sx{grid-template-columns:minmax(0,1fr)}
+ .sx-lg{height:56px;padding:9px 13px;border-radius:12px}.sx-lg.sq{width:56px;padding:7px}
+ .sx-b{padding:calc(28px + 10px) 18px 20px}
+ .sx h3{font-size:18px}.sx p{font-size:15px;line-height:1.5}
+ .sx-btn{width:60px;height:60px;font-size:24px}}
+@media(prefers-reduced-motion:reduce){.sx-btn::before{animation:none}}
 /* popup video 16:9, gaya sama dengan popup testimoni Beranda */
 .pvm{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,36,71,.82);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
 .pvm.on{opacity:1;visibility:visible;transition:opacity .35s}
@@ -576,17 +576,14 @@ html.ent.go .hero-in>:nth-child(1){transition-delay:.25s}html.ent.go .hero-in>:n
 <section class="sec alt"><div class="wrap">
   <div class="head"><div><div class="pita"><i></i><i></i><i></i></div><div class="lab">Institusi</div><h2 class="h2 rv">Bagian dari Summarecon</h2></div></div>
   <div class="sx">
-    <article class="sx-v">
-      <button class="sx-pl" type="button" id="sxPlay" data-src="" data-poster="" aria-label="Putar video Liliawati Rahardjo">
-        <div class="ph"><span>16:9 · Sampul video Liliawati Rahardjo</span></div>
-        <span class="sx-btn" aria-hidden="true"><i class="ti ti-player-play-filled"></i></span>
-        <span class="sx-who"><b>Liliawati Rahardjo</b><small>Komisaris PT Summarecon Agung Tbk · Pembina Sedaya Bintang</small></span>
-      </button>
-      <div class="sx-b"><div class="sx-h"><div class="ph sx-logo"><span>Logo</span></div><h3>Didirikan oleh PT Summarecon Agung Tbk</h3></div><p>Sedaya Bintang didirikan oleh Summarecon Agung dengan budi pekerti sebagai dasar pengembangan keterampilan dan pengetahuan murid.</p></div>
+    <article class="sx-c">
+      <div class="sx-m"><img src="aset/profil/summarecon-cover-800.webp" srcset="aset/profil/summarecon-cover-800.webp 800w, aset/profil/summarecon-cover-1600.webp 1600w" sizes="(max-width:760px) 92vw, 560px" width="1600" height="900" alt="Kawasan Summarecon" loading="lazy" decoding="async">
+        <button class="sx-pl" type="button" id="sxPlay" data-src="" data-poster="aset/profil/summarecon-cover-1600.webp" aria-label="Putar video Summarecon" hidden><span class="sx-btn" aria-hidden="true"><i class="ti ti-player-play-filled"></i></span></button></div>
+      <div class="sx-b"><span class="sx-lg"><img src="aset/profil/logo-summarecon.webp" width="640" height="248" alt="Logo Summarecon" loading="lazy" decoding="async"></span><div class="lab">Didirikan oleh</div><h3>PT Summarecon Agung Tbk</h3><p>Sekolah terpadu bagian dari Summarecon Agung dan komitmennya mewujudkan Indonesia Emas melalui pendidikan.</p></div>
     </article>
-    <article class="sx-p">
-      <div class="sx-f"><div class="ph"><span>Foto Sekolah Terpadu Pahoa</span></div></div>
-      <div class="sx-b"><div class="sx-h"><div class="ph sx-logo"><span>Logo</span></div><h3>Berafiliasi dengan Sekolah Terpadu Pahoa</h3></div><p>Berbagi filosofi pendidikan, kurikulum, dan standar mutu pengajaran guru.</p></div>
+    <article class="sx-c">
+      <div class="sx-m"><img src="aset/profil/pahoa-cover-800.webp" srcset="aset/profil/pahoa-cover-800.webp 800w, aset/profil/pahoa-cover-1600.webp 1600w" sizes="(max-width:760px) 92vw, 560px" width="1600" height="900" alt="Gedung Sekolah Terpadu Pahoa" loading="lazy" decoding="async"></div>
+      <div class="sx-b"><span class="sx-lg sq"><img src="aset/profil/logo-pahoa.webp" width="147" height="141" alt="Logo Sekolah Terpadu Pahoa" loading="lazy" decoding="async"></span><div class="lab">Berafiliasi dengan</div><h3>Sekolah Terpadu Pahoa</h3><p>Penerapan filosofi pendidikan, kurikulum, dan standar kualitas pengajaran yang sama.</p></div>
     </article>
   </div>
 </div></section>
@@ -594,7 +591,7 @@ html.ent.go .hero-in>:nth-child(1){transition-delay:.25s}html.ent.go .hero-in>:n
   <div class="pvm-box">
     <button class="vm-x" type="button" aria-label="Tutup"><i class="ti ti-x"></i></button>
     <div class="pvm-v"><div class="ph" id="pvmPh"><span>Video segera hadir</span></div><video id="pvmVid" controls playsinline preload="none" hidden></video></div>
-    <div class="pvm-b"><b id="pvmN">Liliawati Rahardjo</b><small>Komisaris PT Summarecon Agung Tbk · Pembina Sedaya Bintang</small></div>
+    <div class="pvm-b"><b id="pvmN">Summarecon</b><small>PT Summarecon Agung Tbk</small></div>
   </div>
 </div>
 <script>
@@ -611,7 +608,7 @@ html.ent.go .hero-in>:nth-child(1){transition-delay:.25s}html.ent.go .hero-in>:n
   if(S&&!RM&&'IntersectionObserver' in window){const cs=[...S.children];cs.forEach(c=>c.style.opacity=0);
     const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();cs.forEach((c,k)=>{c.style.opacity='';
       c.animate([{clipPath:'inset(14% 0 0 0 round 14px)',transform:'translateY(28px)',opacity:0},{clipPath:'inset(0 0 0 0 round 14px)',transform:'none',opacity:1}],{duration:1000,delay:k*140,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});
-      const f=c.querySelector('.sx-pl .ph,.sx-f .ph');f&&f.animate([{transform:'scale(1.12)'},{transform:'none'}],{duration:1500,delay:k*140,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})})},{threshold:.2});io.observe(S)}
+      const f=c.querySelector('.sx-m>img');f&&f.animate([{transform:'scale(1.12)'},{transform:'none'}],{duration:1500,delay:k*140,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})})},{threshold:.2});io.observe(S)}
 }
 </script>
 
@@ -629,18 +626,21 @@ html.ent.go .hero-in>:nth-child(1){transition-delay:.25s}html.ent.go .hero-in>:n
   <div class="head"><div><div class="pita"><i></i><i></i><i></i></div><div class="lab">Keunggulan Kami</div><h2 class="h2 rv">Core Values</h2></div></div>
   <div class="cvm">
     <a class="cv" href="budi-pekerti.html"><div class="ph r11"><span>1:1</span></div><div><h3>Budi Pekerti</h3><p>Nilai Di Zi Gui dan 10 Nilai Moral Universal.</p></div><i class="ti ti-arrow-right"></i></a>
-    <a class="cv" href="trilingual.html"><div class="ph r11"><span>1:1</span></div><div><h3>Trilingual</h3><p>Mandarin, Inggris, dan Indonesia bersama guru native.</p></div><i class="ti ti-arrow-right"></i></a>
-    <a class="cv" href="steam.html"><div class="ph r11"><span>1:1</span></div><div><h3>STEAM</h3><p>Singapore Math dan Pearson Edexcel.</p></div><i class="ti ti-arrow-right"></i></a>
+    <a class="cv" href="trilingual.html"><div class="ph r11"><span>1:1</span></div><div><h3>Trilingual</h3><p>Mandarin, Inggris, dan Indonesia setiap hari.</p></div><i class="ti ti-arrow-right"></i></a>
+    <a class="cv" href="steam.html"><div class="ph r11"><span>1:1</span></div><div><h3>STEAM</h3><p>Pendekatan kurikulum Singapura untuk matematika.</p></div><i class="ti ti-arrow-right"></i></a>
   </div>
 </div></section>
 
 <style>
 .pk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:clamp(28px,4vw,48px);position:relative}
-.pc{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:16px;align-items:center}
+.pc{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:16px;align-items:center}
 .pc .ph{background:rgba(255,255,255,.12);color:#fff}.pc .ph span{background:rgba(255,255,255,.16);color:#fff}
 .pc .lab{color:var(--yel);font-size:12px}
 .pc h3{color:#fff;font-size:clamp(20px,2vw,26px);letter-spacing:-.025em;margin:4px 0 8px}
 .pc p{margin:0;color:rgba(255,255,255,.82);font-size:15px}
+.pc-ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:9px}
+.pc-ul li{display:flex;gap:10px;align-items:flex-start;color:rgba(255,255,255,.88);font-size:15px;line-height:1.45}
+.pc-ul i{flex:none;font-size:19px;color:var(--yel);margin-top:1px}
 @media(max-width:980px){.pk{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.pc{grid-template-columns:minmax(0,1fr)}.pc .ph{max-width:200px}}
 </style>
@@ -650,20 +650,38 @@ html.ent.go .hero-in>:nth-child(1){transition-delay:.25s}html.ent.go .hero-in>:n
     <div class="pita"><i style="background:#fff"></i><i></i><i></i></div><div class="lab">Pakar</div>
     <h2 class="h2 rv">Para Pakar Pendidikan</h2>
     <div class="pk">
-      <article class="pc"><div class="ph r11"><span>1:1 · Dr. Yeap Ban Har</span></div><div><div class="lab">Konsultan Pendidikan</div><h3>Dr. Yeap Ban Har</h3><p>Metode matematika Singapura dan Six Elements of Teaching yang kami terapkan di kelas mengacu padanya.</p></div></article>
-      <article class="pc"><div class="ph r11"><span>1:1 · Prof. Lin Pei Rong</span></div><div><div class="lab">Metode Learning Corner</div><h3>Prof. Lin Pei Rong</h3><p>Metode Learning Corner yang juga membentuk tata ruang kelas Preschool.</p></div></article>
+      <article class="pc"><div class="ph r11"><span>1:1 · Dr. Yeap Ban Har</span></div><div><div class="lab">Konsultan Pendidikan</div><h3>Dr. Yeap Ban Har</h3><ul class="pc-ul"><li><i class="ti ti-circle-check"></i>10+ tahun melatih guru di National Institute of Education (NIE), Singapura</li><li><i class="ti ti-circle-check"></i>Tim peninjau kurikulum Matematika Singapura</li><li><i class="ti ti-circle-check"></i>Menulis puluhan buku pelajaran matematika</li></ul></div></article>
+      <article class="pc"><div class="ph r11"><span>1:1 · Prof. Lin Pei Rong</span></div><div><div class="lab">Metode Learning Corner</div><h3>Prof. Lin Pei Rong</h3><ul class="pc-ul"><li><i class="ti ti-circle-check"></i>Pernah memimpin Jurusan Pendidikan Anak Usia Dini, University of Taipei, Taiwan</li><li><i class="ti ti-circle-check"></i>Menyusun panduan penilaian mutu kurikulum TK untuk Kementerian Pendidikan Taiwan</li><li><i class="ti ti-circle-check"></i>Panduannya memuat penataan Learning Corner di kelas TK</li></ul></div></article>
     </div>
   </div>
 </section>
 
+<style>
+/* Fasilitas di Profil: kartu foto landscape 5:4 (ukuran asli foto fasilitas 1350x1080, sama dengan halaman Fasilitas) */
+.pfx .r54{aspect-ratio:5/4}
+.pfx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.pfc{position:relative;display:flex;flex-direction:column;background:#fff;border-radius:16px;padding:8px;box-shadow:0 1px 2px rgba(21,53,100,.05),0 16px 36px -22px rgba(21,53,100,.35);transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .7s cubic-bezier(.2,.8,.2,1)}
+.pfc .ph{border-radius:11px}
+.pfc .ph img{transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.pfc-n{position:absolute;left:18px;top:18px;z-index:2;min-width:38px;height:28px;padding:0 9px;border-radius:999px;background:rgba(15,36,71,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.04em;display:flex;align-items:center;justify-content:center}
+.pfc-b{display:flex;align-items:center;gap:10px;padding:14px 8px 8px 8px}
+.pfc-t{flex:1;min-width:0}
+.pfc-t .lab{display:block;font-size:11.5px;letter-spacing:.07em;line-height:1.3}
+.pfc-t b{display:block;margin-top:4px;color:var(--navy);font-size:clamp(17px,1.5vw,20px);letter-spacing:-.02em;line-height:1.2}
+.pfc-ar{flex:none;width:36px;height:36px;border-radius:50%;background:var(--alt);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:18px;transition:background .4s,color .4s,transform .6s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover) and (pointer:fine){.pfc:hover{transform:translateY(-6px);box-shadow:0 2px 4px rgba(21,53,100,.06),0 26px 50px -18px rgba(21,53,100,.35)}.pfc:hover .ph img{transform:scale(1.06)}.pfc:hover .pfc-ar{background:var(--yel);color:var(--navy2);transform:rotate(45deg)}}
+.pfc:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+@media(max-width:1024px){.pfx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.pfc{padding:6px;border-radius:14px}.pfc .ph{border-radius:10px}.pfc-n{left:12px;top:12px;height:24px;min-width:32px;font-size:11px}.pfc-b{padding:10px 4px 4px;gap:6px}.pfc-t .lab{font-size:10.5px;letter-spacing:.05em}.pfc-t b{font-size:15.5px}.pfc-ar{width:30px;height:30px;font-size:15px}}
+</style>
 <section class="sec" id="fasilitas"><div class="wrap">
   <div class="head"><div><div class="pita"><i></i><i></i><i></i></div><div class="lab">Fasilitas</div><h2 class="h2 rv">Fasilitas Sekolah</h2></div>
     <a class="btn b-line" href="fasilitas.html">Selengkapnya<span class="ar"><i class="ti ti-arrow-right"></i></span></a></div>
-  <div class="grid4 jg">
-    <a class="keg" href="#"><div class="ph r45 foto"><img src="aset/fasilitas/spacelab-01-800.webp" srcset="aset/fasilitas/spacelab-01-800.webp 800w, aset/fasilitas/spacelab-01-1600.webp 1600w" sizes="(max-width:760px) 92vw, 34vw" alt="Spacelab" loading="lazy" decoding="async"></div><div class="keg-b"><div class="lab">Ruang eksplorasi sains</div><h3>Spacelab</h3></div></a>
-    <a class="keg" href="#"><div class="ph r45 foto"><img src="aset/fasilitas/roof-garden-01-800.webp" srcset="aset/fasilitas/roof-garden-01-800.webp 800w, aset/fasilitas/roof-garden-01-1600.webp 1600w" sizes="(max-width:760px) 92vw, 34vw" alt="Roof Garden" loading="lazy" decoding="async"></div><div class="keg-b"><div class="lab">Taman observasi alam</div><h3>Roof Garden</h3></div></a>
-    <a class="keg" href="#"><div class="ph r45 foto"><img src="aset/fasilitas/playground-outdoor-01-800.webp" srcset="aset/fasilitas/playground-outdoor-01-800.webp 800w, aset/fasilitas/playground-outdoor-01-1600.webp 1600w" sizes="(max-width:760px) 92vw, 34vw" alt="Playground" loading="lazy" decoding="async"></div><div class="keg-b"><div class="lab">Area bermain anak</div><h3>Playground</h3></div></a>
-    <a class="keg" href="#"><div class="ph r45"><span>4:5 · UKS</span></div><div class="keg-b"><div class="lab">Bekerja sama dengan rumah sakit</div><h3>UKS</h3></div></a>
+  <div class="pfx">
+    <a class="pfc" href="fasilitas.html"><div class="ph r54 foto"><img src="aset/fasilitas/spacelab-01-800.webp" srcset="aset/fasilitas/spacelab-01-800.webp 800w, aset/fasilitas/spacelab-01-1600.webp 1350w" sizes="(min-width:1025px) 290px, 46vw" width="1350" height="1080" alt="Spacelab" loading="lazy" decoding="async"></div><span class="pfc-n">01</span><div class="pfc-b"><span class="pfc-t"><span class="lab">Ruang eksplorasi sains</span><b>Spacelab</b></span><span class="pfc-ar" aria-hidden="true"><i class="ti ti-arrow-up-right"></i></span></div></a>
+    <a class="pfc" href="fasilitas.html"><div class="ph r54 foto"><img src="aset/fasilitas/roof-garden-01-800.webp" srcset="aset/fasilitas/roof-garden-01-800.webp 800w, aset/fasilitas/roof-garden-01-1600.webp 1350w" sizes="(min-width:1025px) 290px, 46vw" width="1350" height="1080" alt="Roof Garden" loading="lazy" decoding="async"></div><span class="pfc-n">02</span><div class="pfc-b"><span class="pfc-t"><span class="lab">Taman observasi alam</span><b>Roof Garden</b></span><span class="pfc-ar" aria-hidden="true"><i class="ti ti-arrow-up-right"></i></span></div></a>
+    <a class="pfc" href="fasilitas.html"><div class="ph r54 foto"><img src="aset/fasilitas/playground-outdoor-01-800.webp" srcset="aset/fasilitas/playground-outdoor-01-800.webp 800w, aset/fasilitas/playground-outdoor-01-1600.webp 1350w" sizes="(min-width:1025px) 290px, 46vw" width="1350" height="1080" alt="Playground Outdoor" loading="lazy" decoding="async"></div><span class="pfc-n">03</span><div class="pfc-b"><span class="pfc-t"><span class="lab">Area bermain anak</span><b>Playground</b></span><span class="pfc-ar" aria-hidden="true"><i class="ti ti-arrow-up-right"></i></span></div></a>
+    <a class="pfc" href="fasilitas.html"><div class="ph r54 foto"><img src="aset/fasilitas/kolam-renang-01-800.webp" srcset="aset/fasilitas/kolam-renang-01-800.webp 800w, aset/fasilitas/kolam-renang-01-1600.webp 1350w" sizes="(min-width:1025px) 290px, 46vw" width="1350" height="1080" alt="Kolam Renang" loading="lazy" decoding="async"></div><span class="pfc-n">04</span><div class="pfc-b"><span class="pfc-t"><span class="lab">Kadar air dicek rutin</span><b>Kolam Renang</b></span><span class="pfc-ar" aria-hidden="true"><i class="ti ti-arrow-up-right"></i></span></div></a>
   </div>
 </div></section>
 
@@ -714,12 +732,16 @@ html.ent.go .hero-in>:nth-child(1){transition-delay:.25s}html.ent.go .hero-in>:n
 .panel .orn-r{width:200px;height:200px;right:-70px;bottom:-70px}.panel .orn-y{width:70px;height:70px;right:120px;top:-26px}
 .panel h2{color:#fff;font-size:clamp(30px,3.6vw,46px);letter-spacing:-.04em;line-height:1.1;position:relative}
 .panel p{position:relative;color:rgba(255,255,255,.85);margin:10px 0 24px;font-size:clamp(16px,1.4vw,18px)}
+.pck{position:relative;list-style:none;margin:18px 0 4px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.pck li{display:inline-flex;align-items:center;gap:8px;padding:9px 16px 9px 11px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:15px;font-weight:600;line-height:1.2}
+.pck i{font-size:20px;color:var(--yel)}
+@media(max-width:860px){.pck{gap:8px;margin-top:14px}.pck li{font-size:14px;padding:8px 13px 8px 9px}.pck i{font-size:18px}}
 .panel .row{position:relative;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
 .panel .num{font-weight:700;font-size:18px}
 </style>
 <section class="close"><div class="wrap">
   <div class="panel"><span class="pstar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.8 L14.94 8.75 L20.56 10.02 L16.76 14.35 L17.29 20.08 L12 17.8 L6.71 20.08 L7.24 14.35 L3.44 10.02 L9.06 8.75Z" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg></span><span class="pstar s2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8 L14.94 8.75 L20.56 10.02 L16.76 14.35 L17.29 20.08 L12 17.8 L6.71 20.08 L7.24 14.35 L3.44 10.02 L9.06 8.75Z" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg></span><span class="pstar s3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8 L14.94 8.75 L20.56 10.02 L16.76 14.35 L17.29 20.08 L12 17.8 L6.71 20.08 L7.24 14.35 L3.44 10.02 L9.06 8.75Z" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg></span>
-    <div class="p-l"><div class="pita"><i style="background:#fff"></i><i></i><i></i></div><div class="lab">Admission</div><h2>Kenali sekolah lebih dekat</h2><p>Tim Admission siap membantu Bapak dan Ibu lewat WhatsApp.</p></div>
+    <div class="p-l"><div class="pita"><i style="background:#fff"></i><i></i><i></i></div><div class="lab">Admission</div><h2>Kenali Sedaya Bintang lebih dekat</h2><ul class="pck"><li><i class="ti ti-circle-check" aria-hidden="true"></i>Rincian Biaya</li><li><i class="ti ti-circle-check" aria-hidden="true"></i>Info Kurikulum</li><li><i class="ti ti-circle-check" aria-hidden="true"></i>Konsultasi Gratis</li></ul></div>
     <a class="pa" href="https://wa.me/6281389772288" target="_blank" rel="noopener"><span class="ic wa"><i class="ti ti-brand-whatsapp"></i></span><span class="tx"><b>Info Pendaftaran</b><small>Chat Tim Admission</small></span><span class="ar2"><i class="ti ti-arrow-up-right"></i></span></a>
   </div>
 </div></section>
