@@ -500,7 +500,7 @@ html.ent.go .hero-in>:nth-child(1){transition-delay:.25s}html.ent.go .hero-in>:n
 .flt button small{font-size:12px;opacity:.6;margin-left:4px}.flt button.on{background:var(--navy);color:#fff}@media (hover:hover) and (pointer:fine){.flt button:not(.on):hover{background:#fff}}
 /* Fasilitas: panggung foto + tombol nama, sama di semua perangkat (laptop: foto kiri, nama kanan; HP/tablet: foto atas, nama bawah) */
 .fs{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:stretch}
-.fs-st{position:relative;aspect-ratio:5/4;border-radius:16px;overflow:hidden;background:#DCE4EF;box-shadow:0 30px 60px -24px rgba(21,53,100,.4);isolation:isolate}
+.fs-st{position:relative;align-self:start;aspect-ratio:5/4;border-radius:16px;overflow:hidden;background:#DCE4EF;box-shadow:0 30px 60px -24px rgba(21,53,100,.4);isolation:isolate}
 .fs-st::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(rgba(10,26,51,0),rgba(10,26,51,.5));z-index:3;pointer-events:none}
 .fs-im,.rm-im{position:absolute;inset:0;visibility:hidden}
 .fs-im.on,.fs-im.old,.rm-im.on,.rm-im.old{visibility:visible}
@@ -531,6 +531,7 @@ html.ent.go .hero-in>:nth-child(1){transition-delay:.25s}html.ent.go .hero-in>:n
 .fs-dc p{margin:0;align-self:center;font-size:17px;line-height:1.55;font-weight:500;color:var(--navy);max-width:40ch}
 .fw-w{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;align-items:stretch}
 .fw-w .fw{flex:1}
+@media(max-width:1200px){.fs.v .fw-w .fw{min-height:190px}}
 .fw-b{flex:none;align-self:flex-start;width:44px;height:36px;margin-left:12px;border:0;padding:0;border-radius:10px;background:none;color:var(--navy);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .3s,color .3s,transform .35s cubic-bezier(.2,.8,.2,1);-webkit-tap-highlight-color:transparent}
 .fw-b svg{width:18px;height:18px;fill:currentColor;stroke:currentColor;stroke-width:3.2;stroke-linejoin:round;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .fw-nx svg{transform:rotate(180deg)}
